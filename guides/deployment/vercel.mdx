@@ -121,7 +121,7 @@ Add your domain under **Settings → Domains** in the Vercel project, then updat
 - **Build fails on missing variables**: Check that every required variable is set for the environment being built (Production or Preview), then redeploy.
 - **Studio shows a Vercel login page**: Deployment Protection is on for that deployment. Use the production URL or disable protection for previews.
 - **Studio preview is blank or stuck connecting**: Make sure the preview URL matches the deployment exactly and that the Studio connector is mounted in your root layout. See [Studio Integration](/nextjs/studio).
-- **Page selector cannot open the default product, collection or page**: Set `PUBLIC_STOREFRONT_API_TOKEN` and pass the SDK's `publicEnv` to Studio. See [Studio Integration](/nextjs/studio).
+- **Page selector cannot open the default product, collection or page**: Set `PUBLIC_STOREFRONT_API_TOKEN` and pass `publicEnv` from `loadThemeSettings()` to `WeaverseNextRootProvider`. See [Default resources](/nextjs/studio#default-resources).
 - **Edits to a product picker show stale data**: The revalidation route is missing, or it is being cached. Confirm it exists and is `force-dynamic`.
 
 ## Best Practices
