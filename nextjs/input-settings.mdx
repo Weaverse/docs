@@ -322,16 +322,19 @@ import type {
 import Image from 'next/image'
 
 interface ImageBannerProps extends WeaverseNextComponentProps {
-  image?: WeaverseImage
+  // A URL-string `defaultValue` reaches the component unchanged
+  image?: WeaverseImage | string
 }
 
 function ImageBanner({ image, ...rest }: ImageBannerProps) {
+  let src = typeof image === 'string' ? image : image?.url
+  let alt = typeof image === 'string' ? '' : (image?.altText ?? '')
   return (
     <section {...rest} className="relative aspect-video">
-      {image?.url && (
+      {src && (
         <Image
-          src={image.url}
-          alt={image.altText ?? ''}
+          src={src}
+          alt={alt}
           fill
           sizes="100vw"
           className="object-cover"
