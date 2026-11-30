@@ -18,6 +18,151 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Changelog table of contents**: The Changelog tab lists the theme's versions as a table of contents beside the notes. Long changelogs are shortened with a **Read More** button, and following a version in the contents opens the full changelog.
 </Update>
 
+<Update label="SDK v6.6.1" description="November 30, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### Fixes
+
+  - **Studio's page selector works in Next.js themes**: `loadThemeSettings` from `@weaverse/hydrogen/next/server` now always returns `publicEnv`, not only in design mode. A root layout gets no search params, so it never saw design mode and Studio received no storefront token, which kept the page selector from opening the default product, collection or page. Pass `publicEnv` from `loadThemeSettings` to `WeaverseNextRootProvider`; themes that built `publicEnv` themselves can drop that code.
+
+  #### Upgrade
+
+  ```bash
+  npm install @weaverse/hydrogen@^6.6.1
+  ```
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.6.1)
+</Update>
+
+<Update label="SDK v6.6.0" description="November 24, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### Improvements
+
+  - **Sitemaps no longer drop custom pages on errors**: `fetchCustomPages` (React Router and Next.js) now rejects with a `WeaverseLoadError` when the custom pages can't be loaded, instead of resolving to a partial or empty list. Answer the error with a 5xx in your sitemap route so search engines keep your last good sitemap and retry, rather than caching one without your custom pages. The error's `kind` tells a temporary outage (`unavailable`) from a setup problem (`configuration`) or an unexpected response (`invalid-response`).
+
+  #### Upgrade
+
+  ```bash
+  npm install @weaverse/hydrogen@^6.6.0
+  ```
+
+  If your sitemap route calls `fetchCustomPages`, catch the error and return a 5xx response, for example `503` with `Retry-After` and `Cache-Control: no-store`.
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.6.0)
+</Update>
+
+<Update label="Pilot v2026.11.23" description="November 23, 2026" tags={["Theme", "Pilot"]}>
+  ### Weaverse Pilot Theme
+
+  #### Improvements
+
+  - **Weaverse SDK v6.5.1**: Pilot runs on `@weaverse/hydrogen` 6.5.1 and recognizes pages with no Weaverse page assigned through the SDK's `isFallback` flag. They answer 404 on the storefront and still show the placeholder in Studio.
+  - **Current SDK patterns**: Section schemas use `enabled` instead of the deprecated `enabledOn.pages`, and `.env.example` documents `WEAVERSE_PUBLIC_API_BASE`, the variable the SDK reads.
+  - **Supported Node on Oxygen**: The Oxygen deploy workflow installs the Node version from `package.json` `engines` instead of the latest LTS, which Pilot doesn't support yet.
+
+  #### Fixes
+
+  - **Studio SEO on custom pages**: Custom pages emit one title, description and Open Graph/Twitter tag each, so the SEO title set in Studio is no longer overridden by the shop name.
+
+  #### Upgrade
+
+  Breaking for themes built on Pilot: the unregistered `ali-reviews` section is removed, along with its CSP hosts, `ALI_REVIEWS_API_KEY` and the unused `useClosestWeaverseItem` hook. Forks that registered the section need to keep their own copy. Merchants using Pilot as-is need no changes.
+
+  [GitHub release](https://github.com/Weaverse/pilot/releases/tag/v2026.11.23)
+</Update>
+
+<Update label="Forward v2026.11.23" description="November 23, 2026" tags={["Theme", "Forward", "Next.js"]}>
+  ### Weaverse Forward Theme
+
+  #### New Features
+
+  - **Account order view**: Order lists show a thumbnail, item count, payment and fulfillment badges and the total. Order pages show each line's image, variant, SKU and price, shipments with tracking links, the billing address and a link to Shopify's order status page.
+  - **Navigation progress bar**: A bar at the top of the page shows that a clicked link is loading.
+  - **Custom pages in the sitemap**: Weaverse custom pages for the default market are listed in `sitemap.xml`.
+
+  #### Improvements
+
+  - **Addresses and sign-out**: Address cards are spaced out with compact actions and a confirmation before deleting, and sign-out is a separate bordered button.
+  - **Data Connectors**: Bindings such as `{{current.product.title}}` resolve on Forward pages.
+  - **Studio fallback page**: Studio can compose an empty page from its fallback placeholder, and each Weaverse page loads once per request.
+  - **Weaverse SDK v6.5.1**: Forward runs on `@weaverse/hydrogen` 6.5.1.
+
+  #### Fixes
+
+  - **Weaverse outages**: When Weaverse is unreachable or refuses a request, pages answer with the error page and a 5xx instead of a 404, so crawlers and caches don't treat them as gone.
+  - **Order item counts**: Item counts on account orders come from line quantities.
+  - **Customer Account setup**: The client ID error names both the Headless and the Hydrogen channel, and the README documents Hydrogen channel env sync.
+
+  #### Upgrade
+
+  No setup or code changes are needed.
+
+  [GitHub release](https://github.com/Weaverse/forward/releases/tag/v2026.11.23)
+</Update>
+
+<Update label="SDK v6.5.1" description="November 23, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### Improvements
+
+  - **Next.js apps no longer install React Router**: `react-router` and `@shopify/hydrogen` are now optional peer dependencies of `@weaverse/hydrogen`, like `next`. The Next.js entries never load them, so package managers that install peers on their own (pnpm, bun) stop adding an unused router to Next.js storefronts. React Router themes install both already, and a version outside the supported range still gets a peer dependency warning.
+
+  #### Upgrade
+
+  ```bash
+  npm install @weaverse/hydrogen@^6.5.1
+  ```
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.5.1)
+</Update>
+
+<Update label="SDK v6.5.0" description="November 23, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### New Features
+
+  - **Know when a route has no Weaverse page**: when no page is assigned to a URL, `loadPage()` still returns Weaverse's placeholder page so Studio can open it, and the loader data now also has `isFallback: true`. Check `isFallback` instead of the placeholder's page id to answer 404 on your live storefront. Works with React Router and Next.js.
+  - **Opt-in load errors on Next.js**: pass `throwPageLoadFailures: true` to `createWeaverseNextServerClient()` and `loadPage()` rejects with `WeaverseLoadError` when Weaverse is unreachable (`unavailable`), answers with a bad body (`invalid-response`) or refuses the request (`configuration`), instead of returning `null`, so an outage no longer looks like a missing page. A page route then renders its `error.tsx`; a route handler can answer 503. A project that doesn't exist still resolves to `null`. `WeaverseError` and `WeaverseLoadError` are exported from `@weaverse/hydrogen/next/server`. React Router already had this option.
+  - **Market scope for custom pages**: `fetchCustomPages()` entries add optional `market` and `scope` (`global`, `locale` or `market`), so a sitemap can include shared pages in every market and market-only pages only in their market. Studio returns them from 2026.11.62.
+
+  #### Fixes
+
+  - **Route project id in loader data**: when you pass `projectId` to `loadPage()`, `configs.projectId` in the loader data is now that project, not the default one.
+
+  #### Breaking change
+
+  - **`weaverseApiKey` removed**: the Weaverse API key no longer appears in loader data, page configs or Studio query data, and the `weaverseApiKey` field is gone from `WeaverseProjectConfigs`, `WeaverseStudioQueries` and `WeaverseHydrogenParams`. It was sent to the browser and nothing read it. If your code reads `configs.weaverseApiKey`, delete that use; server code that needs the key for the [Content API](/content-api/overview) reads `WEAVERSE_API_KEY` from the environment.
+
+  #### Upgrade
+
+  ```bash
+  npm install @weaverse/hydrogen@^6.5.0
+  ```
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.5.0)
+</Update>
+
+<Update label="SDK v6.4.0" description="November 20, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### New Features
+
+  - **React Router 8 support**: `@weaverse/hydrogen` now works with React Router 7 or 8. On React Router 8, `context` in `RouteLoaderArgs` combines the router's context provider with the Weaverse context, so `context.get()` works in your loaders. Members your app adds to its load context, such as `context.env` and `context.storefront`, stay typed on both versions.
+
+  #### Improvements
+
+  - **One copy of React and React Router**: `@weaverse/react` and `@weaverse/hydrogen` now list `react` and `react-dom` (19 or later) as peer dependencies, and `@weaverse/hydrogen` also lists `react-router` (7 or 8), instead of installing their own copies. The SDK always uses your storefront's React and router, which avoids "Invalid hook call" and router context errors in workspaces that mix versions. React Router storefronts already install all three, so no change is needed. An app on an unsupported version now gets a peer dependency warning instead of a hidden second copy.
+
+  #### Upgrade
+
+  ```bash
+  npm install @weaverse/hydrogen@^6.4.0
+  ```
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.4.0)
+</Update>
+
 <Update label="2026.11.38" description="November 15, 2026" tags={["Studio"]}>
   ### Weaverse Studio
 

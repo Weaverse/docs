@@ -202,7 +202,7 @@ Keep each declared route on a route your app actually serves. A test that checks
 
 To open the default product, collection or page template, Studio looks up a store resource with your **public** Storefront API credentials, `PUBLIC_STORE_DOMAIN` and `PUBLIC_STOREFRONT_API_TOKEN`, from the theme's `publicEnv`. Without them, the page selector cannot open those templates.
 
-Pass `publicEnv` from the layout to the client `WeaverseRoot` wrapper from the [Quickstart](/nextjs/quickstart#5-mount-the-root-providers), which hands it to `WeaverseNextRootProvider`:
+Pass `publicEnv` from `loadThemeSettings()` to the client `WeaverseRoot` wrapper from the [Quickstart](/nextjs/quickstart#5-mount-the-root-providers), which hands it to `WeaverseNextRootProvider`:
 
 ```tsx
 // app/layout.tsx
@@ -215,10 +215,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <WeaverseRoot
           theme={theme?.theme}
-          publicEnv={{
-            PUBLIC_STORE_DOMAIN: process.env.PUBLIC_STORE_DOMAIN,
-            PUBLIC_STOREFRONT_API_TOKEN: process.env.PUBLIC_STOREFRONT_API_TOKEN,
-          }}
+          publicEnv={theme?.publicEnv}
         >
           {children}
         </WeaverseRoot>
@@ -229,8 +226,53 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 ```
 
 <Note>
-`loadThemeSettings()` returns `publicEnv` only in design mode, which it detects from `?isDesignMode=true`. A Next.js layout receives no search params, so the root layout's response never carries it; pass `publicEnv` explicitly as above. Only pass the public token: the private Storefront token must never reach the browser.
+From `@weaverse/hydrogen` 6.6.1, `loadThemeSettings()` always returns `publicEnv`, read from the env the server client was created with, even when loading the theme settings fails. Before 6.6.1 it returned `publicEnv` only in design mode, which a root layout never sees, so themes had to build it from `process.env` themselves. Set only the public token in `PUBLIC_STOREFRONT_API_TOKEN`: it reaches the browser, and the private Storefront token must not.
 </Note>
+
+## Content Security Policy
+
+Studio embeds the storefront in an iframe and loads its bridge script from the Studio origin, so a storefront that sends a CSP has to allow that origin on Studio requests. `getWeaverseStudioCspDirectives(request)` from `@weaverse/hydrogen/next/server` (6.3.0+) returns those sources: the Studio origin in `frameAncestors`, `scriptSrc`, `connectSrc`, `styleSrc`, `fontSrc` and `imgSrc`, plus `'unsafe-eval'` in design mode. For normal visitors, and for any `weaverseHost` that isn't an `https://` host on `weaverse.io` or `weaverse.dev`, it returns `{}`. See the [reference](/nextjs/api-reference#getweaversestudiocspdirectives).
+
+Forward builds the policy in `src/proxy.ts` with `createContentSecurityPolicy` from `@shopify/hydrogen` (2026.10.3+), appending Studio's directives to its own:
+
+```ts
+// Simplified from Forward's src/lib/security/content-security-policy.ts
+import {
+  type ContentSecurityPolicyDirectives,
+  createContentSecurityPolicy,
+} from '@shopify/hydrogen'
+import { getWeaverseStudioCspDirectives } from '@weaverse/hydrogen/next/server'
+
+const THEME_DIRECTIVES = {
+  scriptSrc: [
+    "'unsafe-inline'",
+    // Next's development runtime evaluates code; production never does
+    ...(process.env.NODE_ENV === 'development' ? ["'unsafe-eval'"] : []),
+  ],
+} satisfies ContentSecurityPolicyDirectives
+
+export function applyContentSecurityPolicy(request: Request, headers: Headers) {
+  let directives: ContentSecurityPolicyDirectives = { ...THEME_DIRECTIVES }
+  let studio = getWeaverseStudioCspDirectives(request)
+  for (let key of Object.keys(studio) as (keyof typeof studio)[]) {
+    directives[key] = [...(directives[key] ?? []), ...(studio[key] ?? [])]
+  }
+  let csp = createContentSecurityPolicy({
+    nonce: false,
+    shop: {
+      storeDomain: process.env.PUBLIC_STORE_DOMAIN,
+      checkoutDomain: process.env.PUBLIC_CHECKOUT_DOMAIN || undefined,
+    },
+    directives,
+  })
+  // Report-only by default; csp.applyResponseHeaders(headers) enforces
+  headers.set('Content-Security-Policy-Report-Only', csp.header)
+}
+```
+
+- **`nonce: false`**: Forward prerenders its pages, and Next can't put a per-request nonce into a prerendered shell, so the policy allows inline scripts with `'unsafe-inline'` instead.
+- **`CSP_MODE`**: Forward reads `report-only` (the default), `enforce` or `off` from this env variable, so each store chooses when to enforce.
+- Add the origins of your own third-party scripts, embeds and fonts to `THEME_DIRECTIVES`. The [Content Security Policy guide](/features/content-security) covers the rollout checklist; it's written for React Router, but the directives are the same.
 
 ## Usage tracking
 
@@ -248,7 +290,7 @@ For connection errors shared with React Router storefronts, see [Preview Connect
     The client was created without the route identity. Restore `pathname`, `pageType`, `handle`, `i18n` and the design flags from `data.configs.requestInfo` when you call `createWeaverseNextClient`. See [Rendering Pages](/nextjs/rendering-pages).
   </Accordion>
   <Accordion title="Opening a default product or collection shows &quot;Not found&quot;">
-    Studio could not resolve a default resource. Pass `PUBLIC_STORE_DOMAIN` and `PUBLIC_STOREFRONT_API_TOKEN` in `publicEnv` to `WeaverseNextRootProvider` ([Default resources](#default-resources)).
+    Studio could not resolve a default resource. Set `PUBLIC_STORE_DOMAIN` and `PUBLIC_STOREFRONT_API_TOKEN`, and pass `publicEnv` from `loadThemeSettings()` to `WeaverseNextRootProvider` ([Default resources](#default-resources)).
   </Accordion>
   <Accordion title="Changing a product or collection picker shows stale data">
     The revalidation route is missing or failing. Add `app/api/weaverse/revalidate/route.ts` ([Per-item revalidation](#per-item-revalidation)) and check that the component is registered with its `loader` on the server.

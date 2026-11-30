@@ -26,6 +26,23 @@ Both need a Weaverse project. Create one from the Weaverse app in your Shopify a
     The CLI downloads Forward, writes `.env` with your project ID, and installs dependencies with Bun. If Bun is missing, it offers to install it (`npm install -g bun`); in a non-interactive run it stops with install instructions instead. Pass `--no-install` to skip installing.
   </Step>
   <Step title="Add your Shopify keys">
+    **Hydrogen Sales Channel (Paid Shopify Plan)**
+
+    Create a storefront in the [Hydrogen app](https://apps.shopify.com/hydrogen) and choose **Set up CI/CD or manual deployments later**.
+
+    Back up `my-storefront/.env` somewhere private. From the `my-storefront` folder, link to the storefront you created, then pull its variables. Don't use `-f` or `--force`.
+
+    ```bash
+    npx @shopify/cli@latest hydrogen link
+    npx @shopify/cli@latest hydrogen env pull
+    ```
+
+    Keep `WEAVERSE_PROJECT_ID` in `.env`. Fill in any secrets the pull leaves empty. If `PUBLIC_STOREFRONT_API_TOKEN` is missing or empty, add a public Storefront API token for the same store. You can get one from the [Headless channel](https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/getting-started#step-1-enable-storefront-api-access).
+
+    The pull sets `SHOP_ID` and `PUBLIC_CUSTOMER_ACCOUNT_API_CLIENT_ID`. To use Customer Account, set all four account variables listed in `.env.example`. Otherwise, clear the two pulled values and leave the whole group empty.
+
+    **Headless Sales Channel**
+
     In `my-storefront/.env`, set your store and its Storefront API keys from the [Headless channel](https://apps.shopify.com/headless):
 
     ```bash
@@ -34,7 +51,9 @@ Both need a Weaverse project. Create one from the Weaverse app in your Shopify a
     PUBLIC_STOREFRONT_API_TOKEN=your-public-token
     ```
 
-    Forward always runs against a real Shopify store, and refuses to start without a complete Shopify environment. `.env.example` documents every key, including the optional Customer Account ones.
+    Forward always runs against a real Shopify store, and refuses to start without a complete Shopify environment. `.env.example` documents every key, including the optional Customer Account ones. Never commit `.env`.
+
+    If you're already in `my-storefront`, skip `cd my-storefront` in the next step.
   </Step>
   <Step title="Run it">
     ```bash
@@ -60,10 +79,10 @@ This path assumes an App Router app that already reads from your Shopify store, 
 ### 1. Install
 
 ```bash
-npm install @weaverse/hydrogen
+npm install @weaverse/hydrogen@^6.6.1
 ```
 
-The Next.js adapter ships in `@weaverse/hydrogen` 6.2.0 and later: import client and shared code from `@weaverse/hydrogen/next` and server-only code from `@weaverse/hydrogen/next/server`. `@weaverse/hydrogen` needs `@shopify/hydrogen` 2026.10.0 or later as a peer dependency; install it too if your app doesn't have it yet.
+The Next.js adapter ships in `@weaverse/hydrogen` 6.2.0 and later; this guide uses 6.6.1, which returns `publicEnv` from `loadThemeSettings()` in the root layout. Import client and shared code from `@weaverse/hydrogen/next` and server-only code from `@weaverse/hydrogen/next/server`. From 6.3.0, `@weaverse/hydrogen` needs `@shopify/hydrogen` 2026.10.3 or later as a peer dependency, and from 6.4.0 also `react`, `react-dom` (19 or later) and `react-router`; install any your app doesn't have yet.
 
 ### 2. Environment variables
 
@@ -80,7 +99,7 @@ The Next.js adapter ships in `@weaverse/hydrogen` 6.2.0 and later: import client
 
 ### 3. Register components
 
-A component is a schema plus a React component. Schemas are written exactly as for `@weaverse/hydrogen`; see [Component schema](/development-guide/component-schema) and [Input settings](/development-guide/input-settings).
+A component is a schema plus a React component. See [Creating components](/nextjs/creating-components), [Component schema](/nextjs/component-schema) and [Input settings](/nextjs/input-settings).
 
 ```ts
 // sections/hero/schema.ts
@@ -147,7 +166,7 @@ export let serverComponents: WeaverseNextComponent[] = [
 
 The server registry imports the schema file, never the component, so the server graph never pulls in a Client Component. Add a `loader` to a server entry to fetch data; see [Data fetching](/nextjs/data-fetching).
 
-Declare the theme schema once. It holds your [theme settings](/api-reference/use-theme-settings), and later your markets and routes:
+Declare the theme schema once. It holds your [theme settings](/nextjs/api/next/functions/useThemeSettings), and later your markets and routes:
 
 ```ts
 // weaverse/theme-schema.ts
@@ -285,10 +304,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <WeaverseRoot
           theme={theme.theme}
-          publicEnv={{
-            PUBLIC_STORE_DOMAIN: process.env.PUBLIC_STORE_DOMAIN,
-            PUBLIC_STOREFRONT_API_TOKEN: process.env.PUBLIC_STOREFRONT_API_TOKEN,
-          }}
+          publicEnv={theme.publicEnv}
         >
           {children}
         </WeaverseRoot>
@@ -298,7 +314,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 }
 ```
 
-`@weaverse/hydrogen/next` components are Client Components that Server Components can render directly, and its server-safe exports (`createSchema`, `generateDataFromSchema`, the SEO helpers) work in server code. `WeaverseRoot` is a client module for a different reason: it imports the theme schema on the client, because a schema can hold functions that cannot cross from server to client. `publicEnv` is passed explicitly because a layout receives no search params; see [Known limitations](/nextjs/overview#known-limitations).
+`@weaverse/hydrogen/next` components are Client Components that Server Components can render directly, and its server-safe exports (`createSchema`, `generateDataFromSchema`, the SEO helpers) work in server code. `WeaverseRoot` is a client module for a different reason: it imports the theme schema on the client, because a schema can hold functions that cannot cross from server to client. `theme.publicEnv` carries `PUBLIC_STORE_DOMAIN` and `PUBLIC_STOREFRONT_API_TOKEN`, which Studio needs to open your store's default product, collection and page; see [Default resources](/nextjs/studio#default-resources).
 
 ### 6. Render a page
 
@@ -318,9 +334,14 @@ import { components } from './components'
 
 export function WeaversePage({ data }: { data: WeaverseNextLoaderData }) {
   let requestInfo = data.configs?.requestInfo as WeaverseNextRequestInfo | undefined
+  let projectId =
+    (data.configs?.projectId as string | undefined) ??
+    (data.project?.id as string | undefined)
+  if (!projectId) throw new Error('Missing Weaverse project id')
+
   let client = createWeaverseNextClient({
     components,
-    projectId: (data.configs?.projectId as string | undefined) ?? data.project?.id,
+    projectId,
     requestContext: {
       pathname: requestInfo?.pathname ?? '/',
       searchParams: new URLSearchParams(requestInfo?.search ?? ''),
@@ -356,7 +377,11 @@ export default async function Home(props: {
     pageType: 'INDEX',
   })
   let data = await weaverse.loadPage({ type: 'INDEX' })
-  if (!data) notFound()
+  // `null` is a failed load; `isFallback` means no page is assigned
+  // (keep it in design mode so the merchant can build it in Studio).
+  if (!data || (data.isFallback && !data.configs?.isDesignMode)) {
+    notFound()
+  }
 
   return <WeaversePage data={data} />
 }

@@ -39,333 +39,314 @@
     }
   },
   "navigation": {
-    "versions": [
+    "tabs": [
       {
-        "version": "v5.x",
-        "tag": "Latest",
-        "default": true,
-        "tabs": [
+        "tab": "Get Started",
+        "pages": [
           {
-            "tab": "Get Started",
+            "group": "Introduction",
             "pages": [
-              {
-                "group": "Introduction",
-                "pages": [
-                  "index",
-                  "intro/quickstart",
-                  "getting-started/installation",
-                  "intro/why-weaverse-for-hydrogen",
-                  "intro/how-it-works",
-                  "intro/project-structure"
-                ]
-              },
-              {
-                "group": "Studio Guide",
-                "pages": [
-                  "studio-guide/interface-tour"
-                ]
-              }
+              "index",
+              "intro/quickstart",
+              "getting-started/installation",
+              "intro/why-weaverse-for-hydrogen",
+              "intro/how-it-works",
+              "intro/project-structure"
             ]
           },
           {
-            "tab": "Guides",
-            "dropdowns": [
-              {
-                "dropdown": "React Router",
-                "icon": "/images/icons/react-router.svg",
-                "groups": [
-                  {
-                    "group": "Environment",
-                    "pages": [
-                      "development-guide/environment-setup",
-                      "development-guide/design-mode"
-                    ]
-                  },
-                  {
-                    "group": "Building Components",
-                    "pages": [
-                      "development-guide/creating-components",
-                      "development-guide/component-schema",
-                      "development-guide/input-settings",
-                      "development-guide/weaverse-component",
-                      "development-guide/styling-theming",
-                      "development-guide/data-fetching",
-                      "development-guide/data-connectors"
-                    ]
-                  },
-                  {
-                    "group": "Content Management",
-                    "pages": [
-                      "features/global-sections",
-                      "features/schedule-publish",
-                      "features/navigation-menus",
-                      "features/third-party-integrations",
-                      "features/mobile-app-pwa"
-                    ]
-                  },
-                  {
-                    "group": "Internationalization",
-                    "pages": [
-                      "features/markets-localization",
-                      "features/translation-feature-guide",
-                      "features/i18next-integration"
-                    ]
-                  },
-                  {
-                    "group": "Security & Privacy",
-                    "pages": [
-                      "features/content-security",
-                      "features/cookie-consent-banner",
-                      "features/analytics-tracking",
-                      "features/security-deployment-practices"
-                    ]
-                  },
-                  {
-                    "group": "Pages & Routing",
-                    "pages": [
-                      "features/custom-pages",
-                      "features/page-seo",
-                      "features/custom-templates",
-                      "features/custom-routing"
-                    ]
-                  },
-                  {
-                    "group": "Advanced",
-                    "pages": [
-                      "guides/rendering-page",
-                      "guides/localization-advanced",
-                      "guides/multi-project-architecture",
-                      "development-guide/customer-account-local-dev",
-                      "development-guide/multipass-in-hydrogen"
-                    ]
-                  },
-                  {
-                    "group": "Deployment",
-                    "root": "guides/deployment/index",
-                    "directory": "card",
-                    "pages": [
-                      "guides/deployment/oxygen",
-                      "guides/deployment/custom-domain-and-dns",
-                      "guides/deployment/docker",
-                      "guides/deployment/workers"
-                    ]
-                  }
-                ]
-              },
-              {
-                "dropdown": "Next.js",
-                "icon": "/images/icons/nextjs.svg",
-                "groups": [
-                  {
-                    "group": "Getting started",
-                    "pages": [
-                      "nextjs/overview",
-                      "nextjs/quickstart"
-                    ]
-                  },
-                  {
-                    "group": "Next.js",
-                    "pages": [
-                      "nextjs/rendering-pages",
-                      "nextjs/data-fetching",
-                      "nextjs/studio",
-                      "nextjs/markets-translations"
-                    ]
-                  },
-                  {
-                    "group": "Content Management",
-                    "pages": [
-                      "features/global-sections",
-                      "features/navigation-menus",
-                      "nextjs/third-party-integrations",
-                      "features/mobile-app-pwa"
-                    ]
-                  },
-                  {
-                    "group": "Deployment",
-                    "pages": [
-                      "guides/deployment/vercel"
-                    ]
-                  }
-                ]
-              }
+            "group": "Studio Guide",
+            "pages": [
+              "studio-guide/interface-tour"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "dropdowns": [
           {
-            "tab": "SDKs",
-            "dropdowns": [
-              {
-                "dropdown": "React Router",
-                "icon": "/images/icons/react-router.svg",
-                "groups": [
-                  {
-                    "group": "Overview",
-                    "pages": [
-                      "api-reference/introduction"
-                    ]
-                  },
-                  {
-                    "group": "Hooks",
-                    "pages": [
-                      "api-reference/use-weaverse",
-                      "api-reference/use-item-instance",
-                      "api-reference/use-parent-instance",
-                      "api-reference/use-child-instances",
-                      "api-reference/use-theme-settings"
-                    ]
-                  },
-                  {
-                    "group": "Components",
-                    "pages": [
-                      "api-reference/weaverse-root",
-                      "api-reference/weaverse-client",
-                      "api-reference/with-weaverse"
-                    ]
-                  },
-                  {
-                    "group": "Utilities & Types",
-                    "pages": [
-                      "api-reference/get-selected-product-options",
-                      "api-reference/images-placeholders",
-                      "api-reference/types"
-                    ]
-                  }
-                ]
-              },
-              {
-                "dropdown": "Next.js",
-                "icon": "/images/icons/nextjs.svg",
-                "groups": [
-                  {
-                    "group": "Overview",
-                    "pages": [
-                      "nextjs/api-reference"
-                    ]
-                  },
-                  {
-                    "group": "Hooks",
-                    "pages": [
-                      "nextjs/api/use-weaverse",
-                      "nextjs/api/use-item-instance",
-                      "nextjs/api/use-parent-instance",
-                      "nextjs/api/use-child-instances",
-                      "nextjs/api/use-theme-settings"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "Content API",
+            "dropdown": "React Router",
+            "icon": "/images/icons/react-router.svg",
             "groups": [
               {
-                "group": "Get started",
+                "group": "Environment",
                 "pages": [
-                  "content-api/overview",
-                  "content-api/portable-text",
-                  "content-api/public-custom-pages"
+                  "development-guide/environment-setup",
+                  "development-guide/design-mode"
+                ]
+              },
+              {
+                "group": "Building Components",
+                "pages": [
+                  "development-guide/creating-components",
+                  "development-guide/component-schema",
+                  "development-guide/input-settings",
+                  "development-guide/weaverse-component",
+                  "development-guide/styling-theming",
+                  "development-guide/data-fetching",
+                  "development-guide/data-connectors"
+                ]
+              },
+              {
+                "group": "Content Management",
+                "pages": [
+                  "features/global-sections",
+                  "features/schedule-publish",
+                  "features/navigation-menus",
+                  "features/third-party-integrations",
+                  "features/mobile-app-pwa"
+                ]
+              },
+              {
+                "group": "Internationalization",
+                "pages": [
+                  "features/markets-localization",
+                  "features/translation-feature-guide",
+                  "features/i18next-integration"
+                ]
+              },
+              {
+                "group": "Security & Privacy",
+                "pages": [
+                  "features/content-security",
+                  "features/cookie-consent-banner",
+                  "features/analytics-tracking",
+                  "features/security-deployment-practices"
+                ]
+              },
+              {
+                "group": "Pages & Routing",
+                "pages": [
+                  "features/custom-pages",
+                  "features/page-seo",
+                  "features/custom-templates",
+                  "features/custom-routing"
+                ]
+              },
+              {
+                "group": "Advanced",
+                "pages": [
+                  "guides/rendering-page",
+                  "guides/localization-advanced",
+                  "guides/multi-project-architecture",
+                  "development-guide/customer-account-local-dev",
+                  "development-guide/multipass-in-hydrogen"
+                ]
+              },
+              {
+                "group": "Deployment",
+                "root": "guides/deployment/index",
+                "directory": "card",
+                "pages": [
+                  "guides/deployment/oxygen",
+                  "guides/deployment/custom-domain-and-dns",
+                  "guides/deployment/docker",
+                  "guides/deployment/workers"
                 ]
               }
-            ],
-            "openapi": {
-              "source": "https://studio.weaverse.io/api/v1/content/openapi.json",
-              "overlays": [
-                "api/content-api-overlay.yaml"
-              ],
-              "directory": "content-api"
-            }
+            ]
           },
           {
-            "tab": "Ecosystem",
-            "pages": [
+            "dropdown": "Next.js",
+            "icon": "/images/icons/nextjs.svg",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "nextjs/overview",
+                  "nextjs/quickstart"
+                ]
+              },
+              {
+                "group": "Building Components",
+                "pages": [
+                  "nextjs/creating-components",
+                  "nextjs/component-schema",
+                  "nextjs/input-settings"
+                ]
+              },
+              {
+                "group": "Next.js",
+                "pages": [
+                  "nextjs/rendering-pages",
+                  "nextjs/data-fetching",
+                  "nextjs/studio",
+                  "nextjs/markets-translations"
+                ]
+              },
+              {
+                "group": "Content Management",
+                "pages": [
+                  "features/global-sections",
+                  "features/navigation-menus",
+                  "nextjs/third-party-integrations",
+                  "features/mobile-app-pwa"
+                ]
+              },
+              {
+                "group": "Deployment",
+                "pages": [
+                  "guides/deployment/vercel"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "SDKs",
+        "dropdowns": [
+          {
+            "dropdown": "React Router",
+            "icon": "/images/icons/react-router.svg",
+            "groups": [
               {
                 "group": "Overview",
                 "pages": [
-                  "ecosystem/index"
+                  "api-reference/introduction"
                 ]
               },
               {
-                "group": "Developer Tools",
-                "pages": [
-                  "developer-tools/weaverse-cli",
-                  "developer-tools/weaverse-sdks",
-                  "developer-tools/weaverse-mcp",
-                  "developer-tools/shopify-hydrogen-skills"
-                ]
-              },
-              {
-                "group": "APIs",
-                "pages": [
-                  "features/api-access",
-                  "features/admin-api-proxy"
-                ]
-              },
-              {
-                "group": "Themes",
-                "root": "hydrogen-themes/index",
-                "directory": "card",
-                "pages": [
-                  "hydrogen-themes/pilot-theme-overview",
-                  "hydrogen-themes/pilot-theme-customization",
-                  "hydrogen-themes/pilot-theme-sections",
-                  "hydrogen-themes/forward"
-                ]
-              },
-              {
-                "group": "Hydrogen Integrations",
-                "pages": [
-                  "hydrogen-integrations/contact-form-klaviyo",
-                  "hydrogen-integrations/judgeme-reviews",
-                  "hydrogen-integrations/shopify-inbox",
-                  "hydrogen-integrations/hubspot-forms",
-                  "hydrogen-integrations/yotpo-reviews",
-                  "hydrogen-integrations/trustpilot-reviews",
-                  "hydrogen-integrations/instagram-feed",
-                  "hydrogen-integrations/themivo-wishlist"
-                ]
-              },
-              {
-                "group": "Migration",
-                "pages": [
-                  "migration-advanced/index",
-                  "migration-advanced/v6-migration",
-                  "migration-advanced/v5-migration",
-                  "migration-advanced/existing-hydrogen-integration"
-                ]
+                "group": "Reference",
+                "sdk": {
+                  "format": "typedoc",
+                  "source": "sdk-artifacts/react-router.json",
+                  "directory": "api-reference"
+                }
               }
             ]
           },
           {
-            "tab": "Help & Community",
-            "pages": [
+            "dropdown": "Next.js",
+            "icon": "/images/icons/nextjs.svg",
+            "groups": [
               {
-                "group": "Help",
-                "root": "resources/index",
-                "directory": "card",
+                "group": "Overview",
                 "pages": [
-                  "resources/faq",
-                  "resources/tutorial",
-                  "resources/example-components",
-                  "resources/glossary"
+                  "nextjs/api-reference"
                 ]
               },
               {
-                "group": "Troubleshooting",
-                "pages": [
-                  "troubleshooting/preview-errors",
-                  "troubleshooting/component-not-selectable"
-                ]
-              },
-              {
-                "group": "Community & Updates",
-                "pages": [
-                  "community/community",
-                  "changelog/index",
-                  "changelog/weaverse-v6-release",
-                  "changelog/weaverse-v5-release"
-                ]
+                "group": "Reference",
+                "sdk": {
+                  "format": "typedoc",
+                  "source": "sdk-artifacts/next.json",
+                  "directory": "nextjs/api"
+                }
               }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Content API",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "content-api/overview",
+              "content-api/portable-text",
+              "content-api/public-custom-pages"
+            ]
+          }
+        ],
+        "openapi": {
+          "source": "https://studio.weaverse.io/api/v1/content/openapi.json",
+          "overlays": [
+            "api/content-api-overlay.yaml"
+          ],
+          "directory": "content-api"
+        }
+      },
+      {
+        "tab": "Ecosystem",
+        "pages": [
+          {
+            "group": "Overview",
+            "pages": [
+              "ecosystem/index"
+            ]
+          },
+          {
+            "group": "Developer Tools",
+            "pages": [
+              "developer-tools/weaverse-cli",
+              "developer-tools/weaverse-sdks",
+              "developer-tools/weaverse-mcp",
+              "developer-tools/shopify-hydrogen-skills"
+            ]
+          },
+          {
+            "group": "APIs",
+            "pages": [
+              "features/api-access",
+              "features/admin-api-proxy"
+            ]
+          },
+          {
+            "group": "Themes",
+            "root": "hydrogen-themes/index",
+            "directory": "card",
+            "pages": [
+              "hydrogen-themes/pilot-theme-overview",
+              "hydrogen-themes/pilot-theme-customization",
+              "hydrogen-themes/pilot-theme-sections",
+              "hydrogen-themes/forward"
+            ]
+          },
+          {
+            "group": "Hydrogen Integrations",
+            "pages": [
+              "hydrogen-integrations/contact-form-klaviyo",
+              "hydrogen-integrations/judgeme-reviews",
+              "hydrogen-integrations/shopify-inbox",
+              "hydrogen-integrations/hubspot-forms",
+              "hydrogen-integrations/yotpo-reviews",
+              "hydrogen-integrations/trustpilot-reviews",
+              "hydrogen-integrations/instagram-feed",
+              "hydrogen-integrations/themivo-wishlist"
+            ]
+          },
+          {
+            "group": "Migration",
+            "pages": [
+              "migration-advanced/index",
+              "migration-advanced/v6-migration",
+              "migration-advanced/v5-migration",
+              "migration-advanced/existing-hydrogen-integration"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Help & Community",
+        "pages": [
+          {
+            "group": "Help",
+            "root": "resources/index",
+            "directory": "card",
+            "pages": [
+              "resources/faq",
+              "resources/tutorial",
+              "resources/example-components",
+              "resources/glossary"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting/preview-errors",
+              "troubleshooting/component-not-selectable"
+            ]
+          },
+          {
+            "group": "Community & Updates",
+            "pages": [
+              "community/community",
+              "changelog/index",
+              "changelog/weaverse-v6-release",
+              "changelog/weaverse-v5-release"
             ]
           }
         ]
@@ -516,6 +497,146 @@
     {
       "source": "/content-api/list-languages",
       "destination": "/content-api/languages-and-localization/list-project-languages"
+    },
+    {
+      "source": "/development",
+      "destination": "/development-guide/environment-setup"
+    },
+    {
+      "source": "/getting-started",
+      "destination": "/intro/quickstart"
+    },
+    {
+      "source": "/getting-started/index",
+      "destination": "/intro/quickstart"
+    },
+    {
+      "source": "/core-concepts",
+      "destination": "/intro/how-it-works"
+    },
+    {
+      "source": "/core-concepts/index",
+      "destination": "/intro/how-it-works"
+    },
+    {
+      "source": "/development-guide",
+      "destination": "/development-guide/environment-setup"
+    },
+    {
+      "source": "/development-guide/index",
+      "destination": "/development-guide/environment-setup"
+    },
+    {
+      "source": "/features",
+      "destination": "/features/global-sections"
+    },
+    {
+      "source": "/features/index",
+      "destination": "/features/global-sections"
+    },
+    {
+      "source": "/api-reference",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/index",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/developer-tools",
+      "destination": "/developer-tools/weaverse-cli"
+    },
+    {
+      "source": "/developer-tools/index",
+      "destination": "/developer-tools/weaverse-cli"
+    },
+    {
+      "source": "/community",
+      "destination": "/community/community"
+    },
+    {
+      "source": "/community/index",
+      "destination": "/community/community"
+    },
+    {
+      "source": "/api-reference/use-weaverse",
+      "destination": "/api-reference/functions/useWeaverse"
+    },
+    {
+      "source": "/api-reference/use-item-instance",
+      "destination": "/api-reference/functions/useItemInstance"
+    },
+    {
+      "source": "/api-reference/use-parent-instance",
+      "destination": "/api-reference/functions/useParentInstance"
+    },
+    {
+      "source": "/api-reference/use-child-instances",
+      "destination": "/api-reference/functions/useChildInstances"
+    },
+    {
+      "source": "/api-reference/use-theme-settings",
+      "destination": "/api-reference/functions/useThemeSettings"
+    },
+    {
+      "source": "/api-reference/use-studio-selection",
+      "destination": "/api-reference/functions/useStudioSelection"
+    },
+    {
+      "source": "/api-reference/use-translation",
+      "destination": "/api-reference/functions/useTranslation"
+    },
+    {
+      "source": "/api-reference/weaverse-root",
+      "destination": "/api-reference/variables/WeaverseHydrogenRoot"
+    },
+    {
+      "source": "/api-reference/weaverse-client",
+      "destination": "/api-reference/classes/WeaverseClient"
+    },
+    {
+      "source": "/api-reference/with-weaverse",
+      "destination": "/api-reference/functions/withWeaverse"
+    },
+    {
+      "source": "/api-reference/get-selected-product-options",
+      "destination": "/api-reference/functions/getSelectedProductOptions"
+    },
+    {
+      "source": "/api-reference/images-placeholders",
+      "destination": "/api-reference/variables/IMAGES_PLACEHOLDERS"
+    },
+    {
+      "source": "/api-reference/types",
+      "destination": "/api-reference/interfaces/WeaverseComponent"
+    },
+    {
+      "source": "/api-reference/get-weaverse-studio-csp-directives",
+      "destination": "/api-reference/functions/getWeaverseStudioCspDirectives"
+    },
+    {
+      "source": "/api-reference/weaverse-load-error",
+      "destination": "/api-reference/classes/WeaverseLoadError"
+    },
+    {
+      "source": "/nextjs/api/use-weaverse",
+      "destination": "/nextjs/api/next/functions/useWeaverse"
+    },
+    {
+      "source": "/nextjs/api/use-item-instance",
+      "destination": "/nextjs/api/next/functions/useItemInstance"
+    },
+    {
+      "source": "/nextjs/api/use-parent-instance",
+      "destination": "/nextjs/api/next/functions/useParentInstance"
+    },
+    {
+      "source": "/nextjs/api/use-child-instances",
+      "destination": "/nextjs/api/next/functions/useChildInstances"
+    },
+    {
+      "source": "/nextjs/api/use-theme-settings",
+      "destination": "/nextjs/api/next/functions/useThemeSettings"
     }
   ],
   "footer": {
