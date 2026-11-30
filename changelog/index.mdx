@@ -23,7 +23,7 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
 
   #### Fixes
 
-  - **Studio's page selector works in Next.js themes**: `loadThemeSettings` from `@weaverse/hydrogen/next` now always returns `publicEnv`, not only in design mode. A root layout gets no search params, so it never saw design mode and Studio received no storefront token, which kept the page selector from opening the default product, collection or page. Pass `publicEnv` from `loadThemeSettings` to `WeaverseNextRootProvider`; themes that built `publicEnv` themselves can drop that code.
+  - **Studio's page selector works in Next.js themes**: `loadThemeSettings` from `@weaverse/hydrogen/next/server` now always returns `publicEnv`, not only in design mode. A root layout gets no search params, so it never saw design mode and Studio received no storefront token, which kept the page selector from opening the default product, collection or page. Pass `publicEnv` from `loadThemeSettings` to `WeaverseNextRootProvider`; themes that built `publicEnv` themselves can drop that code.
 
   #### Upgrade
 
