@@ -345,6 +345,29 @@ export { schema } from './schema'
 
 Add the loader to the server registry, and set `shouldRevalidate: true` on the inputs it reads so Studio re-runs it when the merchant changes them. [Data Fetching](/nextjs/data-fetching) covers loader arguments, the commerce context, markets and caching.
 
+### Empty States
+
+Loaders finish on the server before the page renders, so an empty `loaderData` never means "still loading". It means the merchant hasn't picked anything yet, or the loader found nothing. Render placeholders in the section's real layout, so a freshly added section still looks like itself in Studio:
+
+```tsx
+'use client'
+
+import { IMAGES_PLACEHOLDERS } from '@weaverse/hydrogen/next'
+
+function FeaturedProducts({ loaderData, ...rest }: FeaturedProductsProps) {
+  let products = loaderData?.products ?? []
+  return (
+    <section {...rest}>
+      {products.length > 0
+        ? products.map((product) => <ProductCard key={product.id} product={product} />)
+        : <ProductCardPlaceholder image={IMAGES_PLACEHOLDERS.product_1} />}
+    </section>
+  )
+}
+```
+
+`IMAGES_PLACEHOLDERS` maps names (`product_1`, `collection_1`, `banner_1`, ...) to URLs of Weaverse's SVG placeholder art on Shopify's CDN. If your `next.config` `images.remotePatterns` allows only your own shop's files, render them with `unoptimized` on `next/image`, as Forward's `kit-callout` and `product-spotlight` sections do.
+
 ## Reading Theme Settings
 
 Global values such as colors, fonts and page width live in theme settings, not in each section. Read them with [`useThemeSettings`](/nextjs/api/next/functions/useThemeSettings):
