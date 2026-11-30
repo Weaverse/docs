@@ -18,6 +18,22 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Changelog table of contents**: The Changelog tab lists the theme's versions as a table of contents beside the notes. Long changelogs are shortened with a **Read More** button, and following a version in the contents opens the full changelog.
 </Update>
 
+<Update label="SDK v6.6.1" description="November 30, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### Fixes
+
+  - **Studio's page selector works in Next.js themes**: `loadThemeSettings` from `@weaverse/hydrogen/next` now always returns `publicEnv`, not only in design mode. A root layout gets no search params, so it never saw design mode and Studio received no storefront token, which kept the page selector from opening the default product, collection or page. Pass `publicEnv` from `loadThemeSettings` to `WeaverseNextRootProvider`; themes that built `publicEnv` themselves can drop that code.
+
+  #### Upgrade
+
+  ```bash
+  npm install @weaverse/hydrogen@^6.6.1
+  ```
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.6.1)
+</Update>
+
 <Update label="SDK v6.6.0" description="November 24, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
