@@ -164,6 +164,14 @@
                     ]
                   },
                   {
+                    "group": "Building Components",
+                    "pages": [
+                      "nextjs/creating-components",
+                      "nextjs/component-schema",
+                      "nextjs/input-settings"
+                    ]
+                  },
+                  {
                     "group": "Next.js",
                     "pages": [
                       "nextjs/rendering-pages",
