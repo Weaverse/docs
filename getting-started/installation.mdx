@@ -16,7 +16,7 @@ Get Weaverse installed and running in your Shopify Hydrogen project quickly and 
 
 ## Prerequisites
 
-- **Node.js 22.18+ or 24.11+** - [Download here](https://nodejs.org/)
+- **Node.js 22 (22.18 or later) or 24 (24.11 or later)** - [Download here](https://nodejs.org/)
 - **A Shopify store** - Development store or paid plan
 - **Basic terminal knowledge** - For running commands
 
@@ -75,10 +75,11 @@ For developers who want git history:
 git clone https://github.com/Weaverse/pilot.git my-store
 cd my-store && rm -rf .github   # remove Pilot's internal workflows
 npm install
-cp .env.example .env
-# Edit .env with your configuration
+cp .env.example .env            # runs on Weaverse's demo store and demo project
 npm run dev
 ```
+
+`.env.example` holds working values for Weaverse's demo store and a demo `WEAVERSE_PROJECT_ID`, so the storefront runs right away. To edit it in Weaverse Studio, set `WEAVERSE_PROJECT_ID` to your own project ID. Before you connect your store or deploy, replace the store variables and generate your own `SESSION_SECRET` (see [Getting API Tokens](#getting-api-tokens)).
 
 <Warning>
 Remove the `.github` folder after cloning. Its workflows (Pilot's own Oxygen deployment, CI, and code review) need Weaverse's secrets and fail on your first push. When you [deploy to Oxygen](/guides/deployment/oxygen), Shopify adds a fresh `oxygen-deployment-*.yml` workflow for your storefront. Methods A and B remove the folder for you.
@@ -122,7 +123,7 @@ After installation:
 ## Common Issues
 
 ### CLI Command Fails
-- Ensure Node.js 22.18+ or 24.11+ installed: `node --version`
+- Ensure Node.js 22 (22.18 or later) or 24 (24.11 or later) installed: `node --version`
 - Clear npm cache: `npm cache clean --force`
 
 ### Studio Preview Not Loading
