@@ -71,7 +71,7 @@ Weaverse supports the following page types:
 </Warning>
 
 <Note>
-Pilot uses React Router 7's **manual route registry** in `app/routes.ts`. Creating a file under `app/routes/` does not create a route — the module has to be registered with `route()`/`index()` before any URL reaches it. Route module code imports `LoaderFunctionArgs`, `MetaFunction`, and `useLoaderData` from `react-router`, and loaders return plain objects rather than `json()`.
+Pilot uses React Router's **manual route registry** in `app/routes.ts`. Creating a file under `app/routes/` does not create a route: the module has to be registered with `route()`/`index()` before any URL reaches it. Route module code imports `LoaderFunctionArgs`, `MetaFunction`, and `useLoaderData` from `react-router`, and loaders return plain objects rather than `json()`.
 </Note>
 
 ## Working with Locales
@@ -238,7 +238,7 @@ export default function Account() {
 
 ## Basic Implementation
 
-Here's the standard pattern for implementing Weaverse page rendering in a React Router v7 route on Hydrogen 2026.10:
+Here's the standard pattern for implementing Weaverse page rendering in a React Router route on Hydrogen 2026.10:
 
 <Note>
 Shopify data in these samples comes from Hydrogen 2026.10's `storefront.graphql()`, which takes a `gql()` document, fills `$country` and `$language` from the request, returns `{ data, errors }`, and has no default cache. `CACHE_DEFAULT`/`CACHE_LONG` (`~/utils/cache`) and `unwrapStorefront` (`~/utils/storefront`, throws on `errors`) are small Pilot helpers; see [Step 6 of the v6 migration guide](/migration-advanced/v6-migration#step-6-move-queries-to-the-new-graphql-client).

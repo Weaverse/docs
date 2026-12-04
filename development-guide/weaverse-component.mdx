@@ -480,7 +480,7 @@ export let schema = createSchema({
 
 In a Weaverse Hydrogen project, there are two distinct types of loader functions:
 
-1. **Route Loaders**: These loaders are used in React Router v7 route files (`app/routes/**/*.tsx`) and follow the React Router conventions
+1. **Route Loaders**: These loaders are used in React Router route files (`app/routes/**/*.tsx`) and follow the React Router conventions
 2. **Weaverse Component Loaders**: These loaders are defined in Weaverse component files and enable server-side data fetching at the component level
 
 ### Route Loaders
@@ -506,7 +506,7 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
     }),
   );
 
-  // Return a plain object — `json()` is no longer needed in React Router v7
+  // Return a plain object: React Router 7 and 8 don't need `json()`
   return { product };
 }
 

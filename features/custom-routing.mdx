@@ -10,7 +10,7 @@ This guide explains how to implement custom URL structures in your Shopify Hydro
 
 ## Overview
 
-While Hydrogen and React Router 7 provide powerful routing capabilities, you might want URLs that are more SEO-friendly, aligned with marketing campaigns, localized, or simply structured differently from Shopify's defaults. Examples include:
+While Hydrogen and React Router provide powerful routing capabilities, you might want URLs that are more SEO-friendly, aligned with marketing campaigns, localized, or simply structured differently from Shopify's defaults. Examples include:
 
 *   `/sale/:campaignName` (for a marketing landing page)
 *   `/fr/produits/:productHandle` (for a localized product page)
@@ -28,7 +28,7 @@ The key principle is that the content Weaverse renders is determined by the para
 
 Custom routing, therefore, involves:
 1.  Creating a route module for your desired URL pattern.
-2.  **Registering that module in `app/routes.ts`** — Pilot uses React Router 7's manual route registry, so creating a file under `app/routes/` does not register a route by itself.
+2.  **Registering that module in `app/routes.ts`**: Pilot uses React Router's manual route registry, so creating a file under `app/routes/` does not register a route by itself.
 3.  Implementing a `loader` in that module and extracting the identifier (like a handle) from the URL parameters.
 4.  Calling `context.weaverse.loadPage()` with the **explicit `type`** corresponding to the content you want to display, plus the extracted `handle` when the type needs one.
 5.  [Declaring the matching theme routes](#declare-theme-routes-for-studio) so Studio can navigate to those URLs from its page selector and URL pickers.
@@ -36,7 +36,7 @@ Custom routing, therefore, involves:
 Weaverse then fetches the appropriate page data based on these parameters, regardless of the actual URL structure.
 
 <Note>
-Route modules are ordinary React Router 7 modules: import `LoaderFunctionArgs`, `MetaFunction`, and `useLoaderData` from `react-router` (not from `@remix-run/react` or `@shopify/remix-oxygen`), and return plain objects from loaders instead of `json()`.
+Route modules are ordinary React Router modules: import `LoaderFunctionArgs`, `MetaFunction`, and `useLoaderData` from `react-router` (not from `@remix-run/react` or `@shopify/remix-oxygen`), and return plain objects from loaders instead of `json()`.
 </Note>
 
 ## Relationship to Custom Pages & Templates
@@ -118,7 +118,7 @@ Create a new module in your Hydrogen project at `app/routes/items/item.tsx`. The
 
 ### Step 2: Register the Route in `app/routes.ts`
 
-Pilot defines its routes explicitly with React Router 7's route helpers, so a new file under `app/routes/` is **not** reachable until you add it to the registry. Add your pattern inside the `:locale?` prefix block so the route inherits the storefront's locale prefix:
+Pilot defines its routes explicitly with React Router's route helpers, so a new file under `app/routes/` is **not** reachable until you add it to the registry. Add your pattern inside the `:locale?` prefix block so the route inherits the storefront's locale prefix:
 
 ```ts
 // app/routes.ts
