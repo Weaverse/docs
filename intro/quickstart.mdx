@@ -309,6 +309,11 @@ Before moving on, make sure the local storefront and Studio preview are working 
 **Solutions**:
 - On npm 11 this is only a notice: npm still runs those scripts, so `npm run dev` works without approving them
 
+### MiniOxygen Warns About the Compatibility Date
+**Problem**: `npm run dev` prints `compatibility date 2026-10-01 isn't supported by the local Workers runtime yet. Running locally with 2026-07-30 instead.`
+**Solutions**:
+- This is expected. Pilot pins Oxygen's compatibility date to `2026-10-01` for deployments, and the local runtime in `@shopify/mini-oxygen` 4.4 supports dates up to `2026-07-30`, so only local dev uses the older date. Update `@shopify/mini-oxygen` once a release ships a newer runtime
+
 ### Studio Preview Not Loading  
 **Problem**: Weaverse Studio shows a blank preview or connection error
 **Solutions**:

@@ -60,7 +60,7 @@ Pilot ships this already — `app/routes/catch-all.tsx`, registered as the last 
 ```
 
 <Note>
-Pilot uses React Router 7's manual route registry. Adding a file under `app/routes/` does not create a route — it must be registered in `app/routes.ts`.
+Pilot uses React Router's manual route registry. Adding a file under `app/routes/` does not create a route: it must be registered in `app/routes.ts`.
 </Note>
 
 ### Where Studio Opens a Custom Page
@@ -154,7 +154,7 @@ export default function Component() {
 - `<WeaverseContent />` renders the sections.
 
 <Note>
-Route modules are ordinary React Router 7 modules: import `LoaderFunctionArgs` and `MetaArgs` (or `MetaFunction`) from `react-router`, not from `@shopify/remix-oxygen`, and return plain objects from loaders instead of `json()`.
+Route modules are ordinary React Router modules: import `LoaderFunctionArgs` and `MetaArgs` (or `MetaFunction`) from `react-router`, not from `@shopify/remix-oxygen`, and return plain objects from loaders instead of `json()`.
 </Note>
 
 > **Troubleshooting:** If your custom page is not rendering, check the handle, page publication status, and route setup.

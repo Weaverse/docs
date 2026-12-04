@@ -234,7 +234,7 @@ export default {
 See [Step 3 of the v6 migration guide](/migration-advanced/v6-migration#step-3-own-the-request-lifecycle-in-the-server-entry) for the full file.
 
 ### `entry.server.tsx`
-Server-side rendering setup with React Router v7. The CSP header comes from Hydrogen's `createContentSecurityPolicy`, with the theme's and Weaverse Studio's sources from `app/weaverse/csp.ts` (see [Content Security Policy](/features/content-security)):
+Server-side rendering setup with React Router. The CSP header comes from Hydrogen's `createContentSecurityPolicy`, with the theme's and Weaverse Studio's sources from `app/weaverse/csp.ts` (see [Content Security Policy](/features/content-security)):
 ```tsx
 import { createContentSecurityPolicy } from "@shopify/hydrogen";
 import { isbot } from "isbot";

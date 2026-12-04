@@ -187,6 +187,10 @@ ssr: {
 },
 ```
 
+<Note>
+  The two `react-router > ...` entries are React Router 7's own dependencies. React Router 8 depends on `cookie-es` and `@remix-run/route-pattern` instead, so remove both lines when you move to 8, or `npm run dev` warns `Failed to resolve dependency: react-router > set-cookie-parser`.
+</Note>
+
 ### `react-router.config.ts`
 
 Hydrogen 2026.10 has no React Router preset. Replace `hydrogenPreset()` with the values it applied:

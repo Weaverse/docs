@@ -14,7 +14,7 @@ Find comprehensive answers to the most common questions about Weaverse developme
 
 Weaverse is a visual page builder and CMS for headless Shopify storefronts built with Hydrogen or Next.js. Unlike traditional Liquid themes:
 
-- **Modern Architecture**: Built with React Router v7, TypeScript, and modern React patterns
+- **Modern Architecture**: Built with React Router 7 or 8, TypeScript, and modern React patterns
 - **Visual Editing**: Drag-and-drop interface for merchants, with Studio-only editing code kept out of the storefront runtime
 - **Developer Control**: Full component-level customization while maintaining merchant usability
 - **Performance First**: Server-side rendered, cached at the edge, and deployable to Shopify Oxygen
@@ -27,7 +27,7 @@ Weaverse is a visual page builder and CMS for headless Shopify storefronts built
 **For Developers**: Yes, building custom components requires:
 - React knowledge (hooks, components, props)
 - Basic TypeScript understanding
-- Familiarity with Shopify Hydrogen and React Router v7
+- Familiarity with Shopify Hydrogen and React Router
 - Understanding of modern CSS (Tailwind recommended)
 
 ### What's the difference between Weaverse Studio and the SDK?
@@ -114,7 +114,7 @@ The Pilot theme is a comprehensive starter theme including:
 Weaverse offers unique advantages:
 
 **Technical Architecture**:
-- ✅ React Router v7 (SSR) for optimal performance
+- ✅ React Router 7 or 8 (SSR) for optimal performance
 - ✅ TypeScript support for better developer experience
 - ✅ Component-based architecture for reusability
 - ✅ Control over the storefront React code and dependencies
@@ -162,13 +162,13 @@ Both are first-class. Choose **Hydrogen** if you want Shopify's own framework, O
 
 ## Technical Architecture
 
-### How does Weaverse work with React Router v7 (formerly Remix)?
+### How does Weaverse work with React Router (formerly Remix)?
 
-Weaverse v6 (and v5 before it) fully supports React Router v7:
+Weaverse v6 supports React Router 7 and 8 (v5 supports 7):
 - **Route Loaders**: Standard React Router data loading patterns
 - **Component Loaders**: Weaverse-specific data loading at the component level
 - **Type Generation**: `npx react-router typegen` for type safety
-- **Route Configuration**: Routes registered in `app/routes.ts` with React Router v7 helpers
+- **Route Configuration**: Routes registered in `app/routes.ts` with React Router's route helpers
 - **SSR & Hydration**: Seamless server-side rendering with client hydration
 
 Migration from older Remix versions is handled through our [v5 Migration Guide](/migration-advanced/v5-migration).
@@ -194,7 +194,7 @@ Actual performance depends on the storefront code, data sources, cache strategy,
 
 ### What's the difference between component loaders and route loaders?
 
-**Route Loaders** (React Router v7):
+**Route Loaders** (React Router 7 or 8):
 ```typescript
 // app/routes/products/product.tsx
 // Registered inside prefix("products", [...]) as
@@ -360,7 +360,7 @@ npm run build  # Optimized build with code splitting
 ### How does code splitting work with Weaverse components?
 
 **Automatic Code Splitting**:
-- Route-based splitting via React Router v7
+- Route-based splitting via React Router
 - Any dynamic imports already defined by your application
 
 **Manual Code Splitting**:
@@ -465,7 +465,7 @@ export let schema = createSchema({
 - Enable strict mode for specific directories
 - Use ESLint rules for additional type safety
 
-**Future Support**: React Router v7 improvements will enable stricter TypeScript support.
+**Future Support**: React Router improvements will enable stricter TypeScript support.
 
 ### How do I debug Weaverse components?
 
@@ -742,7 +742,7 @@ Router v7, and Hydrogen. What it avoids is the *extra* per-app script layer that
 Liquid page builders add. How it keeps the payload in check:
 
 **Server-Side Rendering**:
-- Pages render on the server through Hydrogen and React Router v7
+- Pages render on the server through Hydrogen and React Router
 - The client hydrates the already-rendered markup rather than building it
 
 **Bundling**:
@@ -913,12 +913,12 @@ function HeavySection(props) {
 
 ### Does Weaverse support SSG/ISR?
 
-**Dependency Chain**: Weaverse → Shopify Hydrogen → React Router v7
+**Dependency Chain**: Weaverse → Shopify Hydrogen → React Router 7 or 8
 
 **Server-Side Rendering**: ✅ Via Shopify Hydrogen
 - The storefront renders HTML on the server when needed. A fresh full-page cache hit serves the saved HTML instead.
 - Seamless hydration on the client
-- Powered by React Router v7's SSR architecture
+- Powered by React Router's SSR architecture
 
 **Static Site Generation / ISR**: ❌ Not part of the Weaverse model
 - Weaverse pages are not pre-generated at build time. When a page needs rendering, the SDK requests its content through the Weaverse API.
@@ -1512,12 +1512,12 @@ import { createSchema } from 'weaverse';
 import { createSchema } from '@weaverse/hydrogen/react-router';
 ```
 
-**3. React Router v7 Type Issues**:
+**3. React Router Type Issues**:
 ```typescript
 // ❌ Incorrect - old Remix imports
 import type { LoaderArgs } from '@remix-run/node';
 
-// ✅ Correct - React Router v7 types
+// ✅ Correct - React Router types
 import type { Route } from './+types/route-name';
 export const loader = ({ params }: Route.LoaderArgs) => {};
 ```
