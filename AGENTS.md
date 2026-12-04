@@ -220,7 +220,7 @@ npm run dev
 
 - **`settings`** NOT `inspector` - For component configuration (inspector is deprecated)
 - **Component Schema** - Uses `createSchema()` function from `@weaverse/hydrogen`
-- **React Router v7** - NOT React Router DOM (import from `'react-router'`)
+- **React Router 7 or 8** (Pilot uses 8) - NOT React Router DOM (import from `'react-router'`)
 - **Hydrogen** - Shopify's React framework for headless storefronts
 - **Studio** - Weaverse's visual editor interface (`https://studio.weaverse.io`)
 - **Pilot Theme** - Primary reference template

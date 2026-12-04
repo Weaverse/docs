@@ -52,7 +52,7 @@ Concretely:
 ## Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/) (latest stable version)
-- [Node.js](https://nodejs.org/) — the Pilot theme requires `^22.18.0 || ^24.11.0`
+- [Node.js](https://nodejs.org/): the Pilot theme requires `^22.22.0 || ^24.11.0`
 - [Fly.io CLI](https://fly.io/docs/hands-on/install-flyctl/) if you are following the Fly example
 - A Weaverse theme project that builds locally (`npm run build` succeeds)
 
@@ -97,7 +97,7 @@ playwright-report
 ### 2. `Dockerfile`
 
 ```dockerfile Dockerfile
-# Pilot requires Node ^22.18.0 || ^24.11.0
+# Pilot requires Node ^22.22.0 || ^24.11.0
 FROM node:22-bookworm-slim AS base
 
 # SSL and CA certificates for outbound Shopify/Weaverse API calls
@@ -238,7 +238,7 @@ The same pattern applies elsewhere: ECS task definition secrets, Cloud Run `--se
 The preview server is listening on `localhost`. Check that the container command passes `--host 0.0.0.0`, and that `--port` matches the port you publish (`-p 3000:3000`) and Fly's `internal_port`.
 
 **Build failures**
-Confirm the Node version in the base image satisfies the theme's `engines.node` (`^22.18.0 || ^24.11.0`), that `npm run build` succeeds locally, and that Docker has enough memory allocated.
+Confirm the Node version in the base image satisfies the theme's `engines.node` (`^22.22.0 || ^24.11.0`), that `npm run build` succeeds locally, and that Docker has enough memory allocated.
 
 **Missing configuration at run time**
 Check the values actually reached the container: `docker exec <container> printenv | sort`, or `fly ssh console -C printenv`. Variable names are case-sensitive.

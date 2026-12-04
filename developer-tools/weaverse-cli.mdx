@@ -61,6 +61,10 @@ The `forward` template needs [Bun](https://bun.sh). When Bun is missing, an inte
 | **`--ci`** | Alias for `--yes` | No | false |
 | **`-f`, `--force`** | Overwrite the target directory when it already exists | No | false |
 
+<Tip>
+  Every `create` run needs a Weaverse account: a project ID, or a one-time pass from your dashboard. To run Pilot without an account, clone it instead: see [Try Pilot without an account](/intro/quickstart#try-pilot-without-an-account).
+</Tip>
+
 <Note>
   The CLI also runs non-interactively on its own when stdin isn't a TTY (piped
   input, CI, or a coding agent), or when `CI=true` is set — `--yes`/`--ci` just
@@ -173,7 +177,7 @@ full command, complete with the project ID and project name, ensuring accuracy.
 
 **Dependency Installation Fails**
 - Try running `npm install --legacy-peer-deps` (Hydrogen templates) or `bun install` (`forward`) manually in the project directory
-- Ensure you have a supported version of Node.js installed. The current Pilot template declares Node.js `^22.18.0 || ^24.11.0`; the `@weaverse/hydrogen` package itself declares Node.js `>=20`
+- Ensure you have a supported version of Node.js installed. The current Pilot template declares Node.js `^22.22.0 || ^24.11.0`; the `@weaverse/hydrogen` package itself declares Node.js `>=20`
 - Check for errors in your project's package.json
 
 **Development Server Won't Start**

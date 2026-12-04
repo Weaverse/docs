@@ -17,7 +17,7 @@ Environment variables connect your Hydrogen storefront to Shopify, Weaverse Stud
 ### Shopify and Hydrogen Variables
 1. **`SESSION_SECRET`**: A random secret used to sign session cookies. The Weaverse CLI/agent setup generates this automatically; if you configure a project manually, generate a random value instead of choosing a memorable one.
 2. **`PUBLIC_STORE_DOMAIN`**: Your Shopify store domain, such as `your-store.myshopify.com`.
-3. **`PUBLIC_STOREFRONT_API_TOKEN`**: Public Storefront API access token used by client-side Storefront API calls. This is not required for the `mock.shop` demo setup.
+3. **`PUBLIC_STOREFRONT_API_TOKEN`**: Public Storefront API access token used by client-side Storefront API calls.
 4. **`PRIVATE_STOREFRONT_API_TOKEN`**: Private Storefront API access token used for server-side Storefront API calls. Keep this value secret.
 5. **`PUBLIC_STOREFRONT_ID`**: The numeric Hydrogen storefront ID.
 6. **`PUBLIC_CHECKOUT_DOMAIN`**: Checkout domain, often your original Shopify Online Store domain. Some themes fall back to `PUBLIC_STORE_DOMAIN`.
@@ -50,15 +50,11 @@ Environment variables connect your Hydrogen storefront to Shopify, Weaverse Stud
 
 ## Setting Up Environment Variables
 
-### Using Demo Setup (with `mock.shop`)
+### Using the Demo Setup
 
-```plaintext
-SESSION_SECRET="<generated-random-secret>"
-PUBLIC_STORE_DOMAIN="mock.shop"
-WEAVERSE_PROJECT_ID="YOUR_PROJECT_ID"
-```
+Pilot's `.env.example` already holds working values for Weaverse's demo store and demo project. Copy it as is (see [Try Pilot without an account](/intro/quickstart#try-pilot-without-an-account)). To use your own project, set `WEAVERSE_PROJECT_ID` and the store variables.
 
-Generate a local `SESSION_SECRET` with either command:
+Before you deploy, generate your own `SESSION_SECRET` with either command:
 
 ```bash
 openssl rand -hex 32
