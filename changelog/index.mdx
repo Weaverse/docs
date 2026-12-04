@@ -18,6 +18,35 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Changelog table of contents**: The Changelog tab lists the theme's versions as a table of contents beside the notes. Long changelogs are shortened with a **Read More** button, and following a version in the contents opens the full changelog.
 </Update>
 
+<Update label="SDK v6.7.0" description="December 4, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### New Features
+
+  - **Serve agents.md and llms.txt on headless storefronts**: Shopify generates `/agents.md` (with `/llms.txt` and `/llms-full.txt` as mirrors) for every Online Store, but only on the store's primary Online Store domain, so a Hydrogen or Next.js storefront answered these paths with a 404. The new `serveAgentsMd` from `@weaverse/hydrogen/react-router` and `@weaverse/hydrogen/next/server` serves them from one route: Shopify's file with every link on your storefront's domain, or, on a password-protected development store, a smaller file built from the Storefront API with the shop's description, UCP discovery, the sitemap and published policies. The response is always Markdown.
+
+  #### Upgrade
+
+  ```bash
+  npm install @weaverse/hydrogen@^6.7.0
+  ```
+
+  Then add the routes. In a React Router theme, add `route('agents.md', 'routes/agents-md.ts')` and `route('llms.txt', 'routes/agents-md.ts', { id: 'llms-txt' })` to `app/routes.ts`, with this loader:
+
+  ```ts
+  import type { LoaderFunctionArgs } from 'react-router'
+  import { serveAgentsMd } from '@weaverse/hydrogen/react-router'
+
+  export function loader({ request, context }: LoaderFunctionArgs) {
+    return serveAgentsMd({ request, storefront: context.storefront })
+  }
+  ```
+
+  In a Next.js theme, add `app/agents.md/route.ts` and `app/llms.txt/route.ts` that export a `GET` handler returning `serveAgentsMd({ request, storefront })`.
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.7.0)
+</Update>
+
 <Update label="SDK v6.6.1" description="November 30, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
