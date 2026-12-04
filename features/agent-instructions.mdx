@@ -23,16 +23,21 @@ AI agents and agent-readiness scanners look for a Markdown file at `/agents.md` 
 - **Shopify's file**, when Shopify serves it: every link points at your storefront's domain instead of the Online Store domain.
 - **A built file** when Shopify doesn't, for example on a password-protected development store (or on an error, rate limit or timeout). It comes from the Storefront API: the shop's name and description, how to reach its [UCP](https://ucp.dev) profile at `/.well-known/ucp`, the sitemap and browsing paths, and the published policies.
 
-The response is always `200` with `content-type: text/markdown; charset=utf-8`, never HTML. It is cached publicly for an hour (with a day of `stale-while-revalidate`); a file built after a failure is cached for a minute so Shopify's file replaces it soon.
+The response is always `200` with `content-type: text/markdown; charset=utf-8`, never HTML. Browsers cache it for 5 minutes and shared caches (CDNs) for an hour, then serve the stale copy for up to a day while they refresh it (`public, max-age=300, s-maxage=3600, stale-while-revalidate=86400`). A file built after a failure gets `public, max-age=60`, so Shopify's file replaces it within a minute once Shopify answers again.
 
 ## React Router (Hydrogen)
 
-Add the routes to `app/routes.ts`. Each route needs its own `id` when they share a module:
+Add the routes at the top level of `app/routes.ts`, next to `robots.txt`, not under a locale prefix. The routes share one module, so each extra route needs its own `id`:
 
-```ts
-route('agents.md', 'routes/agents-md.ts'),
-route('llms.txt', 'routes/agents-md.ts', { id: 'llms-txt' }),
-route('llms-full.txt', 'routes/agents-md.ts', { id: 'llms-full-txt' }), // optional
+```ts app/routes.ts
+import { type RouteConfig, route } from '@react-router/dev/routes'
+
+export default [
+  route('agents.md', 'routes/agents-md.ts'),
+  route('llms.txt', 'routes/agents-md.ts', { id: 'llms-txt' }),
+  route('llms-full.txt', 'routes/agents-md.ts', { id: 'llms-full-txt' }), // optional
+  // ...your other routes
+] satisfies RouteConfig
 ```
 
 Then create the route module:
@@ -48,11 +53,11 @@ export function loader({ request, context }: LoaderFunctionArgs) {
 
 ## Next.js
 
-Add `app/agents.md/route.ts` and `app/llms.txt/route.ts`, each exporting a `GET` handler. Pass your Storefront API client (for example one from `createStorefrontClient`):
+Add `app/agents.md/route.ts` and `app/llms.txt/route.ts`, each exporting a `GET` handler. Pass your theme's Storefront API client, the one you create with `createStorefrontClient`. In this example, `getStorefront` stands for your theme's own helper that returns it; it is not part of the SDK:
 
 ```ts app/agents.md/route.ts
 import { serveAgentsMd } from '@weaverse/hydrogen/next/server'
-import { getStorefront } from '@/lib/storefront'
+import { getStorefront } from '@/lib/storefront' // your own helper
 
 export function GET(request: Request) {
   return serveAgentsMd({ request, storefront: getStorefront() })
