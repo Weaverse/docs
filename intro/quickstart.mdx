@@ -28,7 +28,7 @@ A complete Shopify Hydrogen storefront powered by Weaverse with:
 
 Before starting, make sure you have:
 
-- **Node.js 22 (22.18 or later) or 24 (24.11 or later)** - [Download here](https://nodejs.org/) and verify with `node --version`
+- **Node.js 22 (22.22 or later) or 24 (24.11 or later)** - [Download here](https://nodejs.org/) and verify with `node --version`
 - **A Shopify store** - [Create a development store](https://partners.shopify.com/) (free for testing)
 - **An AI coding agent** (recommended) - Cursor, Claude Code, Codex, Windsurf, or similar. The agent handles setup for you so you barely touch the terminal.
 
@@ -46,7 +46,20 @@ cp .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:3456` to see Pilot with content from the demo project. To edit pages in Weaverse Studio, you need your own project: follow the steps below, then set `WEAVERSE_PROJECT_ID` in this copy's `.env`, or start a fresh copy with the CLI command from Step 4. Generate your own `SESSION_SECRET` before you deploy; see [Environment Variables](/development-guide/environment-setup).
+Open `http://localhost:3456` to see Pilot with content from the demo project. To check from a terminal that Weaverse rendered the page and that Studio can frame it:
+
+```bash
+# Weaverse sections rendered (expect a number above 0)
+curl -s http://localhost:3456/ | grep -o 'data-wv-type=' | wc -l
+# Which Weaverse project served the page
+curl -s http://localhost:3456/ | grep -o 'data-weaverse-project-id="[^"]*"'
+# Design mode lets Studio frame the page (expect https://studio.weaverse.io)
+curl -s -D - -o /dev/null "http://localhost:3456/?isDesignMode=true&weaverseProjectId=<WEAVERSE_PROJECT_ID from .env>" | grep -io 'frame-ancestors[^;]*'
+```
+
+These prove that the storefront renders Weaverse content and can be framed by Studio. Only opening the project in Studio proves the connection.
+
+To edit pages in Weaverse Studio, you need your own project: follow the steps below, then set `WEAVERSE_PROJECT_ID` in this copy's `.env`, or start a fresh copy with the CLI command from Step 4. Generate your own `SESSION_SECRET` before you deploy; see [Environment Variables](/development-guide/environment-setup).
 
 ---
 
@@ -285,11 +298,16 @@ Before moving on, make sure the local storefront and Studio preview are working 
 ### CLI Command Not Working
 **Problem**: The generated CLI command fails to run
 **Solutions**:
-- Ensure Node.js 22 (22.18 or later) or 24 (24.11 or later) is installed: `node --version`
+- Ensure Node.js 22 (22.22 or later) or 24 (24.11 or later) is installed: `node --version`
 - Check internet connection for downloading packages
 - Copy the latest command directly from the Weaverse onboarding modal
 - Confirm you replaced `YOUR_PROJECT_ID` with your actual Project ID
 - Clear npm cache: `npm cache clean --force`
+
+### npm Warns About Install Scripts
+**Problem**: `npm install` ends with `npm warn install-scripts ... install scripts not yet covered by allowScripts`, listing packages such as `esbuild`, `workerd` and, on macOS, `fsevents`
+**Solutions**:
+- On npm 11 this is only a notice: npm still runs those scripts, so `npm run dev` works without approving them
 
 ### Studio Preview Not Loading  
 **Problem**: Weaverse Studio shows a blank preview or connection error

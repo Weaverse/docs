@@ -226,6 +226,21 @@ If opening the exact preview URL prompts for access, check who is asking:
 
 ## Advanced Troubleshooting
 
+### Terminal Checks
+
+Run these against your dev server before you open Studio:
+
+```bash
+# Weaverse sections rendered (expect a number above 0)
+curl -s http://localhost:3456/ | grep -o 'data-wv-type=' | wc -l
+# Which Weaverse project served the page
+curl -s http://localhost:3456/ | grep -o 'data-weaverse-project-id="[^"]*"'
+# Design mode lets Studio frame the page (expect https://studio.weaverse.io)
+curl -s -D - -o /dev/null "http://localhost:3456/?isDesignMode=true&weaverseProjectId=<WEAVERSE_PROJECT_ID from .env>" | grep -io 'frame-ancestors[^;]*'
+```
+
+These prove that the storefront renders Weaverse content and can be framed by Studio. Only opening the project in Studio proves the connection.
+
 ### Check Browser Console
 
 1. Open browser DevTools (F12 or Cmd+Option+I)
@@ -307,7 +322,7 @@ If you've tried all troubleshooting steps and still experiencing issues:
    ```
 
 3. **Use recommended Node.js version**
-   - Node.js 22 (22.18 or later) or 24 (24.11 or later) for the current Pilot template
+   - Node.js 22 (22.22 or later) or 24 (24.11 or later) for the current Pilot template
    - Check with `node --version`
 
 4. **Monitor terminal output**
