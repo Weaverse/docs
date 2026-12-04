@@ -120,6 +120,7 @@
                 "pages": [
                   "features/custom-pages",
                   "features/page-seo",
+                  "features/agent-instructions",
                   "features/custom-templates",
                   "features/custom-routing"
                 ]
