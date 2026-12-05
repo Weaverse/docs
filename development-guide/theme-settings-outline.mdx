@@ -10,11 +10,9 @@ The values stay theme settings: both places edit the same values, and no group b
 
 ## Requirements
 
-- `@weaverse/hydrogen` 5.24.1 or later, for the `outline` field.
-- `@weaverse/schema` 0.20.0 or later as a direct dependency, for `getThemeElementProps`.
-- `@weaverse/hydrogen` 6.1.2 or later, to react to the selection with `useStudioSelection()`.
+- `@weaverse/hydrogen` 6.8.0 or later. On earlier versions, install `@weaverse/schema` 0.20.0 or later and import `getThemeElementProps` from it.
 
-Studio lists the groups starting with release [2026.11.22](/changelog).
+Studio lists the groups starting with release [2026.11.22](/changelog#2026-11-22).
 
 ## Declare the Outline
 
@@ -71,15 +69,11 @@ This is the outline of the [Pilot theme](https://github.com/Weaverse/pilot/blob/
 
 ## Mark the Elements
 
-Spread `getThemeElementProps()` on the element that renders a group, so Studio can highlight it and select the group when the merchant clicks it in the preview. Install `@weaverse/schema` first; `@weaverse/hydrogen/react-router` does not re-export this helper.
-
-```bash
-npm install @weaverse/schema
-```
+Spread `getThemeElementProps()` on the element that renders a group, so Studio can highlight it and select the group when the merchant clicks it in the preview:
 
 ```tsx
 // app/components/layout/header.tsx
-import { getThemeElementProps } from "@weaverse/schema";
+import { getThemeElementProps } from "@weaverse/hydrogen/react-router";
 import { headerSettings } from "~/weaverse/settings/header";
 
 export function Header() {
@@ -106,8 +100,7 @@ Some areas are not on screen until a visitor triggers them, such as a newsletter
 
 ```tsx
 // app/components/newsletter-popup.tsx
-import { useStudioSelection } from "@weaverse/hydrogen/react-router";
-import { getThemeElementProps } from "@weaverse/schema";
+import { getThemeElementProps, useStudioSelection } from "@weaverse/hydrogen/react-router";
 import { useState } from "react";
 import { newsletterSettings } from "~/weaverse/settings/newsletter";
 
@@ -157,7 +150,7 @@ See [`useStudioSelection`](/api-reference/functions/useStudioSelection) for the 
     The element has no `getThemeElementProps()` marker, or no marked element is visible in the preview. Mark every rendered instance, and open hidden UI such as a popup or drawer while its group is selected.
   </Accordion>
   <Accordion title="useStudioSelection() always returns null">
-    Outside Studio and during server rendering this is expected. Inside Studio, check that the root `Layout` is wrapped with `withWeaverse` and that `@weaverse/hydrogen` is 6.1.2 or later.
+    Outside Studio and during server rendering this is expected. Inside Studio, check that the root `Layout` is wrapped with `withWeaverse`; without it, the SDK logs `[Weaverse] useStudioSelection() needs the root Layout wrapped with withWeaverse()` in the browser console of the preview.
   </Accordion>
 </AccordionGroup>
 
