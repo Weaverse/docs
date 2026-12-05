@@ -18,6 +18,25 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Changelog table of contents**: The Changelog tab lists the theme's versions as a table of contents beside the notes. Long changelogs are shortened with a **Read More** button, and following a version in the contents opens the full changelog.
 </Update>
 
+<Update label="SDK v6.8.0" description="December 5, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### Improvements
+
+  - **Theme element markers from the framework entry**: `getThemeElementProps` is now exported from `@weaverse/hydrogen/react-router` and `@weaverse/hydrogen/next`, so a theme can mark the elements its theme settings groups style for the Studio Page Outline without installing `@weaverse/schema` separately. It always matches the schema version the SDK ships with. Importing it from `@weaverse/schema` keeps working.
+  - **Component manifest through `@weaverse/hydrogen`**: the new build-only `@weaverse/hydrogen/manifest` entry exports `generateComponentManifest`, so a theme's build scripts can generate the component manifest without a direct `@weaverse/schema` dependency. Storefront code never imports this entry.
+
+  #### Upgrade
+
+  ```bash
+  npm install @weaverse/hydrogen@^6.8.0
+  ```
+
+  Then import `getThemeElementProps` from your framework entry (`@weaverse/hydrogen/react-router` or `@weaverse/hydrogen/next`) and `generateComponentManifest` from `@weaverse/hydrogen/manifest`. Once nothing imports `@weaverse/schema` directly, you can remove it from your theme's dependencies.
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.8.0)
+</Update>
+
 <Update label="SDK v6.7.0" description="December 4, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
