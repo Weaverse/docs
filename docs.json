@@ -84,6 +84,7 @@
                   "development-guide/input-settings",
                   "development-guide/weaverse-component",
                   "development-guide/styling-theming",
+                  "development-guide/theme-settings-outline",
                   "development-guide/data-fetching",
                   "development-guide/data-connectors"
                 ]
@@ -173,6 +174,7 @@
                   "nextjs/rendering-pages",
                   "nextjs/data-fetching",
                   "nextjs/studio",
+                  "nextjs/theme-settings-outline",
                   "nextjs/markets-translations"
                 ]
               },
