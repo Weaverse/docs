@@ -1,0 +1,111 @@
+---
+title: "Theme Settings in the Page Outline"
+description: "List header, footer and popup theme settings in Studio's Page Outline from a Next.js theme, mark their elements, and react to the selection."
+published: true
+---
+
+A Next.js theme lists its global theme settings groups, such as the header, the footer or a popup, in Studio's Page Outline the same way a Hydrogen theme does. This page covers what differs in Next.js. The rules for areas, group names, markers and ids are in the [Hydrogen guide](/development-guide/theme-settings-outline).
+
+## Requirements
+
+- `@weaverse/hydrogen` 6.8.0 or later. On earlier versions, install `@weaverse/schema` 0.20.0 or later and import `getThemeElementProps` from it.
+- The Studio connection from [Connect Weaverse Studio](/nextjs/studio).
+
+## Declare the Outline
+
+Add `outline` to your `WeaverseNextThemeSchema`, next to `settings`:
+
+```ts
+// src/lib/weaverse/theme-schema.ts
+import type { WeaverseNextThemeSchema } from "@weaverse/hydrogen/next";
+import { footerSettings } from "./settings/footer";
+import { headerSettings } from "./settings/header";
+import { newsletterSettings } from "./settings/newsletter";
+
+export const themeSchema: WeaverseNextThemeSchema = {
+  info: { name: "My Theme", version: "1.0.0" },
+  outline: {
+    header: [headerSettings.group],
+    footer: [footerSettings.group],
+    "popups-and-newsletter": [newsletterSettings.group],
+  },
+  settings: [headerSettings, footerSettings, newsletterSettings],
+};
+```
+
+Areas, their order and name matching work as described in [Declare the Outline](/development-guide/theme-settings-outline#declare-the-outline).
+
+## Mark the Elements
+
+Import `getThemeElementProps` from `@weaverse/hydrogen/next`. The helper has no React dependency, so Server Components and Client Components can both use it:
+
+```tsx
+// src/components/site-footer.tsx (a Server Component)
+import { getThemeElementProps } from "@weaverse/hydrogen/next";
+import { footerSettings } from "@/lib/weaverse/settings/footer";
+
+export async function SiteFooter() {
+  return (
+    <footer {...getThemeElementProps(footerSettings.group)}>
+      {/* ... */}
+    </footer>
+  );
+}
+```
+
+Mark all rendered instances of a group, including desktop and mobile variants, as described in [Mark the Elements](/development-guide/theme-settings-outline#mark-the-elements).
+
+## React to the Selection
+
+`useStudioSelection()` comes from `@weaverse/hydrogen/next` and runs in Client Components under `WeaverseNextRootProvider` or `WeaverseNextProvider`, which provide the selection store:
+
+```tsx
+// src/components/newsletter-popup.tsx
+"use client";
+
+import { getThemeElementProps, useStudioSelection } from "@weaverse/hydrogen/next";
+import { useState } from "react";
+import { newsletterSettings } from "@/lib/weaverse/settings/newsletter";
+
+export function NewsletterPopup() {
+  // Set by your storefront triggers, such as a delay or a first visit.
+  const [visitorOpen, setVisitorOpen] = useState(false);
+  const { selectedThemeGroup } = useStudioSelection();
+  const isSelected = selectedThemeGroup === newsletterSettings.group;
+  // Closing a Studio-opened popup holds until the selection moves away.
+  const [closedWhileSelected, setClosedWhileSelected] = useState(false);
+  if (!isSelected && closedWhileSelected) {
+    setClosedWhileSelected(false);
+  }
+  const isOpen = visitorOpen || (isSelected && !closedWhileSelected);
+
+  if (!isOpen) return null;
+
+  function close() {
+    setVisitorOpen(false);
+    if (isSelected) setClosedWhileSelected(true);
+  }
+
+  return (
+    <div role="dialog" {...getThemeElementProps(newsletterSettings.group)}>
+      {/* ... */}
+      <button type="button" onClick={close}>
+        Close
+      </button>
+    </div>
+  );
+}
+```
+
+The hook returns `{ selectedItemId, selectedThemeGroup }`. Both are `null` on the storefront and during server rendering, so visitors see the popup only through your own triggers. See [`useStudioSelection`](/nextjs/api/next/functions/useStudioSelection) for the full reference.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="useStudioSelection() always returns null in Studio">
+    The component is not under `WeaverseNextRootProvider` or `WeaverseNextProvider`, which provide the selection store.
+  </Accordion>
+  <Accordion title="A group is missing or does not highlight">
+    See the [Hydrogen troubleshooting](/development-guide/theme-settings-outline#troubleshooting): the checks are the same.
+  </Accordion>
+</AccordionGroup>

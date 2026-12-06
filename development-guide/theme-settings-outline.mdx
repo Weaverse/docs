@@ -1,0 +1,161 @@
+---
+title: "Theme Settings in the Page Outline"
+description: "List header, footer and popup theme settings in Studio's Page Outline, mark the elements they style, and open a popup while its settings are selected."
+published: true
+---
+
+Settings for global areas such as the header, the footer or a newsletter popup live in your theme schema, and merchants edit them in Studio's **Theme Settings** tab. When the theme declares an `outline`, Studio also lists these settings groups in the **Page Outline**, above and below the page sections. Merchants can then open a group from the Outline, or by clicking its element in the preview.
+
+The values stay theme settings: both places edit the same values, and no group becomes a page section.
+
+## Requirements
+
+- `@weaverse/hydrogen` 6.8.0 or later. On 6.1.2 to 6.7.x, install `@weaverse/schema` 0.20.0 or later and import `getThemeElementProps` from it. On 5.24.1 or later, `outline` and `getThemeElementProps` work, but `useStudioSelection()` needs 6.1.2.
+
+Studio lists the groups starting with release [2026.11.22](/changelog#2026-11-22).
+
+## Declare the Outline
+
+Add `outline` to your theme schema, next to `settings`. Each key is an area of the Outline; each value lists the `group` names of the settings groups shown in that area. Referencing the `group` field of your settings objects keeps the names in sync:
+
+```ts
+// app/weaverse/schema.server.ts
+import type { WeaverseThemeSchema } from "@weaverse/hydrogen/react-router";
+import { announcementSettings } from "./settings/announcements";
+import { footerSettings } from "./settings/footer";
+import { headerSettings } from "./settings/header";
+import { newsletterSettings } from "./settings/newsletter";
+
+export const themeSchema: WeaverseThemeSchema = {
+  info: {
+    /* ... */
+  },
+  outline: {
+    header: [announcementSettings.group, headerSettings.group],
+    footer: [footerSettings.group],
+    "popups-and-newsletter": [newsletterSettings.group],
+  },
+  settings: [
+    announcementSettings,
+    headerSettings,
+    newsletterSettings,
+    footerSettings,
+    // ...
+  ],
+};
+```
+
+This is the outline of the [Pilot theme](https://github.com/Weaverse/pilot/blob/main/app/weaverse/schema.server.ts).
+
+### Areas and Their Order
+
+| Key | Position in the Outline | Label |
+| --- | --- | --- |
+| `header` | Above the page sections, first | Header |
+| `aside` | Above the page sections, after `header` | Aside |
+| `footer` | Below the page sections | Footer |
+| Any other key | Below the page sections, in declaration order | Built from the key: `popups-and-newsletter` becomes "Popups and newsletter" |
+
+- The page sections and **Add section** move into a **Content** area between them.
+- Every area can be collapsed. An area without a matching group is hidden.
+- `header`, `aside` and `footer` labels are translated by Studio; labels built from other keys are not.
+
+### How Group Names Are Matched
+
+- A name matches a settings group's `group` field, ignoring case and leading or trailing spaces.
+- A name that matches no group is skipped, and Studio logs a warning in the browser console.
+- A group listed more than once, in one area or across areas, appears only where it is first listed.
+- Groups you do not list stay in the Theme Settings tab only.
+
+## Mark the Elements
+
+Spread `getThemeElementProps()` on the element that renders a group, so Studio can highlight it and select the group when the merchant clicks it in the preview:
+
+```tsx
+// app/components/layout/header.tsx
+import { getThemeElementProps } from "@weaverse/hydrogen/react-router";
+import { headerSettings } from "~/weaverse/settings/header";
+
+export function Header() {
+  return (
+    <header {...getThemeElementProps(headerSettings.group)}>
+      {/* ... */}
+    </header>
+  );
+}
+```
+
+- **Mark all rendered instances, including desktop and mobile variants.** Pilot marks both the header and the mobile menu drawer with the Header group. Selecting the group in the Outline highlights the first instance that is visible; clicking any instance in the preview selects the group.
+- **One group, several separate parts.** When a group styles parts that render apart from each other, such as a header and an announcement bar above it, mark the part merchants think of as that group. Studio highlights the first visible marked element in DOM order, so marking an earlier part moves the highlight there. If both parts need their own highlight, split them into separate groups, as Pilot does with Scrolling announcements and Header.
+- **A group without a marker stays editable.** Merchants can still open it from the Outline; Studio just has nothing to highlight.
+- **Links inside a marked element** behave like links inside a section: while preview interaction is on, the first click selects the group and the next one follows the link.
+
+<Note>
+  `getThemeElementProps(group)` returns `{ "data-wv-theme-id": id }`. The id is the group name lowercased, with every run of characters other than letters, combining marks and digits replaced by `-`: `Scrolling announcements` becomes `scrolling-announcements`. Always use the helper instead of writing the attribute by hand. If two listed groups produce the same id, the first one listed keeps it and Studio skips the other with a console warning.
+</Note>
+
+## React to the Selection
+
+Some areas are not on screen until a visitor triggers them, such as a newsletter popup or a cart drawer. To let merchants see what they edit, open them while their group is selected in Studio with `useStudioSelection()`:
+
+```tsx
+// app/components/newsletter-popup.tsx
+import { getThemeElementProps, useStudioSelection } from "@weaverse/hydrogen/react-router";
+import { useState } from "react";
+import { newsletterSettings } from "~/weaverse/settings/newsletter";
+
+export function NewsletterPopup() {
+  // Set by your storefront triggers, such as a delay or a first visit.
+  const [visitorOpen, setVisitorOpen] = useState(false);
+  const { selectedThemeGroup } = useStudioSelection();
+  const isSelected = selectedThemeGroup === newsletterSettings.group;
+  // Closing a Studio-opened popup holds until the selection moves away.
+  const [closedWhileSelected, setClosedWhileSelected] = useState(false);
+  if (!isSelected && closedWhileSelected) {
+    setClosedWhileSelected(false);
+  }
+  const isOpen = visitorOpen || (isSelected && !closedWhileSelected);
+
+  if (!isOpen) return null;
+
+  function close() {
+    setVisitorOpen(false);
+    if (isSelected) setClosedWhileSelected(true);
+  }
+
+  return (
+    <div role="dialog" {...getThemeElementProps(newsletterSettings.group)}>
+      {/* ... */}
+      <button type="button" onClick={close}>
+        Close
+      </button>
+    </div>
+  );
+}
+```
+
+- `useStudioSelection()` returns `{ selectedItemId, selectedThemeGroup }`: the selected page item's id or the selected group's name, never both. Both are `null` on the storefront and during server rendering, so the popup keeps its normal behavior for visitors.
+- The hook works anywhere under the root `Layout` wrapped with `withWeaverse`, including UI rendered outside the page, such as popups and drawers. Without `withWeaverse`, it always returns `null`.
+- While the group is selected, the popup stays open until the merchant closes it or selects something else; selecting the group again opens it again. This is how Pilot's [newsletter popup](https://github.com/Weaverse/pilot/blob/main/app/components/root/newsletter-popup.tsx) works.
+
+See [`useStudioSelection`](/api-reference/functions/useStudioSelection) for the full reference.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="A group does not appear in the Page Outline">
+    Open the browser console of the Studio tab. Studio warns when a name matches no settings group, when a group is listed more than once, or when two listed groups produce the same id. Check that the name matches the group's `group` field and that each `outline` value is an array of strings.
+  </Accordion>
+  <Accordion title="Selecting a group does not highlight anything">
+    The element has no `getThemeElementProps()` marker, or no marked element is visible in the preview. Mark every rendered instance, and open hidden UI such as a popup or drawer while its group is selected.
+  </Accordion>
+  <Accordion title="useStudioSelection() always returns null">
+    Outside Studio and during server rendering this is expected. Inside Studio, check that the root `Layout` is wrapped with `withWeaverse`; without it, the SDK logs `[Weaverse] useStudioSelection() needs the root Layout wrapped with withWeaverse()` in the browser console of the preview.
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+- [Styling & Theming](/development-guide/styling-theming): define the theme settings groups.
+- [`WeaverseThemeSchema`](/api-reference/interfaces/WeaverseThemeSchema): the full theme schema reference.
+- [Theme Settings in the Page Outline for Next.js](/nextjs/theme-settings-outline).
