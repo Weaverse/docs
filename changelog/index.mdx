@@ -18,6 +18,35 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Changelog table of contents**: The Changelog tab lists the theme's versions as a table of contents beside the notes. Long changelogs are shortened with a **Read More** button, and following a version in the contents opens the full changelog.
 </Update>
 
+<Update label="Forward v2026.12.8" description="December 8, 2026" tags={["Theme", "Forward", "Next.js"]}>
+  ### Weaverse Forward Theme
+
+  #### New Features
+
+  - **Next.js Cache Components**: Published Weaverse pages and theme settings are cached and shared between visitors, and the home page is prerendered for every market. Changes published in Studio go live without a rebuild once the cached copy refreshes, which happens on visits after about a minute. Weaverse Studio still renders every request.
+  - **Instructions for AI agents**: The storefront serves `/agents.md` and `/llms.txt`, which answered 404 before, and every page links to the store's Universal Commerce Protocol (UCP) profile.
+
+  #### Improvements
+
+  - **Market switching**: Switching markets is a full page load, as Hydrogen expects, so Shopify's scripts, analytics and the cart use the new market's country and currency.
+  - **Cart and search per market**: Cart and predictive search requests carry the market's path prefix, for example `/de-de/api/cart`.
+  - **Latest Hydrogen, Next.js and Weaverse SDK**: Forward runs on `@shopify/hydrogen` 2026.10.4, Next.js 16.5.1 and `@weaverse/hydrogen` 6.8.0.
+
+  #### Fixes
+
+  - **Security advisories**: `cross-spawn`, `nanoid`, `source-map-js` and `ws` are updated, including a fix for command injection on Windows.
+
+  #### Upgrade
+
+  Breaking for storefronts built on Forward:
+
+  - Page routes move from `src/app/[locale]/` to `src/app/[mode]/[locale]/`. Move your own routes there.
+  - The route options `revalidate`, `dynamic`, `fetchCache` and `runtime` no longer build with Cache Components. Remove them from your own routes.
+  - A missing page answers 200 with `noindex` instead of 404, and Shopify URL redirects happen in the browser instead of as a 301 or 308.
+
+  [GitHub release](https://github.com/Weaverse/forward/releases/tag/v2026.12.8)
+</Update>
+
 <Update label="Pilot v2026.12.8" description="December 8, 2026" tags={["Theme", "Pilot"]}>
   ### Weaverse Pilot Theme
 
@@ -116,6 +145,36 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   ```
 
   [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.6.1)
+</Update>
+
+<Update label="Forward v2026.11.29" description="November 29, 2026" tags={["Theme", "Forward", "Next.js"]}>
+  ### Weaverse Forward Theme
+
+  #### New Features
+
+  - **Predictive search**: The search page suggests queries, products, collections, pages and journal articles for the shopper's market. The form still works without JavaScript.
+  - **Structured data**: Product, collection and home pages include JSON-LD and Open Graph tags with absolute, market-localized URLs.
+  - **Shopify analytics**: Page, product, collection, search and cart views and cart changes are sent to Shopify analytics, which handles consent.
+  - **Hero slideshow control**: The slideshow has a play/pause button, and slide images load one slide ahead instead of all at once.
+
+  #### Improvements
+
+  - **Works with any store's catalog**: Products without a Color option, editorial metafields, alt text or images render, and the 10-product limit is gone. New or renamed products, collections, articles and pages appear without a rebuild.
+  - **Shopify URL redirects**: A path that would answer 404 follows the store's URL redirects, and `?variant=` links open the matching options.
+  - **Faster images**: Color swatches load small images, and the first hero image is fetched at high priority.
+
+  #### Fixes
+
+  - **Sold-out options**: Sold-out option values stay selectable, and only combinations that don't exist are disabled.
+  - **Customer cart**: Signing in attaches the customer to the cart, and signing out detaches them.
+  - **Customer Account rate limits**: Rate-limited account requests are retried once when the wait is short, and address changes show a clear message instead of being sent twice.
+  - **Robots and sitemap**: `robots.txt` covers cart, account and search pages in every market. The sitemap fails instead of dropping Weaverse custom pages when they can't be read.
+
+  #### Upgrade
+
+  Breaking for stores on Forward: the catalog, `/shop`, collections, search, the sitemap and related products list every product the store publishes and no longer require the `forward` tag. If you used the tag to hide products, unpublish them from the sales channel instead.
+
+  [GitHub release](https://github.com/Weaverse/forward/releases/tag/v2026.11.29)
 </Update>
 
 <Update label="Pilot v2026.11.29" description="November 29, 2026" tags={["Theme", "Pilot"]}>
