@@ -18,6 +18,42 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Changelog table of contents**: The Changelog tab lists the theme's versions as a table of contents beside the notes. Long changelogs are shortened with a **Read More** button, and following a version in the contents opens the full changelog.
 </Update>
 
+<Update label="Pilot v2026.12.8" description="December 8, 2026" tags={["Theme", "Pilot"]}>
+  ### Weaverse Pilot Theme
+
+  #### New Features
+
+  - **Theme settings in the Studio Page Outline**: Header, Scrolling announcements, Footer and Newsletter Popup are listed in the Page Outline. Selecting one opens its settings and highlights the element in the preview, and clicking the element selects its settings. The newsletter popup opens in the preview while it is selected.
+  - **Instructions for AI agents**: The storefront serves `/agents.md`, `/llms.txt` and `/llms-full.txt`, which answered 404 before.
+  - **View events for product cards**: Product cards and quick shop send Shopify's `shopify:product:view` Standard Event, through Hydrogen's `ProductView`.
+
+  #### Improvements
+
+  - **React Router 8**: Pilot runs on React Router 8.5.3 and builds its Oxygen Worker with the Vite Environment API.
+  - **Hydrogen 2026.10.4**: Category filters are read back from the URL by Hydrogen itself, so Pilot's own workaround is removed.
+  - **Market switching**: Switching markets is a full page load, as Hydrogen expects. The cart moves to the new market and the shopper stays on the same page.
+  - **Link previews**: Pages send complete Open Graph and Twitter tags, including the image's size and alt text. Pages without an image use the shop's brand image.
+
+  #### Fixes
+
+  - **Clean URLs after client-side navigation**: Redirects, canonical links and `og:url` no longer pick up React Router's `.data` suffix.
+  - **No duplicate view events**: Product, collection and search views are published once per product, collection and search term, not on every variant or sort change. The cart drawer publishes `cart_viewed` each time it opens.
+  - **Policy pages can be crawled**: `robots.txt` no longer blocks `/policies/`.
+  - **Home page hydration error**: Paragraphs whose rich text contains block elements no longer render invalid HTML.
+
+  #### Upgrade
+
+  Check `PUBLIC_GOOGLE_GTM_ID` on every storefront: it only accepts Google Tag Manager container IDs (`GTM-…`). A GA4 ID (`G-…`) sent no data before and is now ignored with a warning. Add GA4 as a Google tag inside the container instead.
+
+  Breaking for themes built on Pilot:
+
+  - Route `meta` functions and `matches` read `loaderData` instead of `data`, which React Router 8 removed.
+  - Node.js 22 needs 22.22 or newer (`^22.22.0 || ^24.11.0`).
+  - A customized `vite.config.ts` needs the SSR build input (`./server.ts`) under `environments.ssr` and client-only build options, such as `manualChunks`, under `environments.client`.
+
+  [GitHub release](https://github.com/Weaverse/pilot/releases/tag/v2026.12.8)
+</Update>
+
 <Update label="SDK v6.8.0" description="December 5, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
