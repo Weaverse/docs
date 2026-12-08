@@ -118,6 +118,40 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.6.1)
 </Update>
 
+<Update label="Pilot v2026.11.29" description="November 29, 2026" tags={["Theme", "Pilot"]}>
+  ### Weaverse Pilot Theme
+
+  #### New Features
+
+  - **Motion style**: A new theme setting controls scroll reveals. `Subtle` (default) keeps the current reveal with a smoother curve; `Expressive` moves further and slower, and section images wipe in. Grid items and stacked text reveal one after another.
+  - **Storytelling sections**: Scroll zoom, Scrollytelling, Horizontal lookbook, Text marquee and Animated stats.
+  - **Shopping sections**: Shoppable video, Tabbed products, Featured product hero, Collection reveal and Collection bubbles.
+  - **Complete the look**: A product page section that shows the complementary products set in Shopify's Search & Discovery app.
+  - **Recently viewed**: A section with the products a shopper viewed before, most recent first, with prices for their market.
+  - **Bento promotion grid**: The Promotion grid has a "Bento" grid size that mixes small, wide, tall and large tiles.
+  - **Header and footer options**: "Hide header on scroll down" slides the sticky header away while scrolling down, and "Large wordmark" shows the footer logo or shop name across the full width. Both are off by default.
+
+  #### Improvements
+
+  - **Reduced motion**: Visitors who turn on reduced motion in their system settings no longer see scroll reveal animations.
+  - **Consent for Google Tag Manager**: GTM loads only after Shopify's Customer Privacy API allows analytics, and as soon as a visitor accepts the consent banner.
+  - **Search engine rules**: `robots.txt` blocks Hydrogen's endpoints, and cart, account and search pages under every market prefix.
+
+  #### Fixes
+
+  - **Cart follows the customer session**: Signing in attaches the customer to the cart, and signing out detaches them.
+  - **Cart drawer and Shop Pay**: `window.Shopify.actions.openCart()` opens Pilot's cart drawer. The Shop Pay button is disabled whenever add to cart is, and follows the theme border radius.
+  - **Sitemap during outages**: `/sitemap-weaverse.xml` answers 503 when custom pages fail to load, so search engines keep the last good sitemap.
+  - **Customer account rate limits**: Short rate limits on queries are retried once; otherwise the customer sees when to try again instead of an unhandled error.
+  - **Testimonials without an author image**: They no longer show a placeholder or an empty image.
+
+  #### Upgrade
+
+  Breaking for themes built on Pilot: `ScrollReveal` and `Section` mark their reveal state with `data-reveal` and `data-visible` attributes styled in `app/styles/app.css`, instead of Tailwind transform and opacity classes. Forks that restyled the reveal through those classes need to target the attributes. Merchants using Pilot as-is need no changes.
+
+  [GitHub release](https://github.com/Weaverse/pilot/releases/tag/v2026.11.29)
+</Update>
+
 <Update label="SDK v6.6.0" description="November 24, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
