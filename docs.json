@@ -17,6 +17,38 @@
       "twitter:site": "@WeaverseIO",
       "keywords": "Weaverse, Shopify Hydrogen, headless commerce, visual page builder, React Router, Next.js"
     },
+    "paths": [
+      {
+        "path": "api-reference/functions/getSelectedProductOptions",
+        "metatags": {
+          "description": "Read selected product options from a Shopify Hydrogen request while excluding Weaverse editor parameters. Includes a React Router loader example."
+        }
+      },
+      {
+        "path": "api-reference/functions/useItemInstance",
+        "metatags": {
+          "description": "Look up a Weaverse item by ID or read the current item. Learn how to read its data, update settings and trigger a re-render in a Hydrogen storefront."
+        }
+      },
+      {
+        "path": "api-reference/functions/useParentInstance",
+        "metatags": {
+          "description": "Read the parent of a rendered Weaverse item in React Router, use its settings in a child component, and see what the hook returns at the root."
+        }
+      },
+      {
+        "path": "nextjs/api/next/functions/useChildInstances",
+        "metatags": {
+          "description": "Get the direct children of a Weaverse item in render order with useChildInstances in Next.js. Use their data to build carousel navigation."
+        }
+      },
+      {
+        "path": "nextjs/api/next/functions/useParentInstance",
+        "metatags": {
+          "description": "Use the Next.js adapter to read a parent component’s data and settings from a nested Weaverse item. See what useParentInstance returns at the root."
+        }
+      }
+    ],
     "organization": {
       "name": "Weaverse",
       "url": "https://weaverse.io",
