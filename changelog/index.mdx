@@ -8,14 +8,15 @@ published: true
 
 Stay up-to-date with the latest features, improvements, and bug fixes across the entire Weaverse ecosystem.
 
-<Update label="2026.11.39" description="November 15, 2026" tags={["Studio"]}>
+<Update label="2026.12.2-2" description="December 2, 2026" tags={["Studio"]}>
   ### Weaverse Studio
 
-  #### Improvements
+  #### Fixes
 
-  - **Latest release on partner theme pages**: The Overview of a partner theme in the [Themes](https://weaverse.io/themes) gallery now shows the theme's latest release version.
-  - **Hydrogen version on partner theme pages**: The Overview also shows the Hydrogen version the theme is built on, instead of "N/A".
-  - **Changelog table of contents**: The Changelog tab lists the theme's versions as a table of contents beside the notes. Long changelogs are shortened with a **Read More** button, and following a version in the contents opens the full changelog.
+  - **Keep recent edits when the preview refreshes**: An older preview no longer brings back a section you removed or replaces a setting you just changed, including when you edit again after publishing.
+  - **Check whether a timed-out publish finished**: If publishing a page draft times out, Studio offers **Check publish status** instead of telling you the publish failed. Checking does not publish the draft a second time.
+  - **Keep selections while searching**: The resource picker keeps checked items visible while a search runs and shows results for the last search you typed.
+  - **Keep the preview you chose**: The checkmark in the preview menu now stays on the address Studio is actually using.
 </Update>
 
 <Update label="Forward v2026.12.8" description="December 8, 2026" tags={["Theme", "Forward", "Next.js"]}>
@@ -131,6 +132,16 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.7.0)
 </Update>
 
+<Update label="2026.12.1" description="December 1, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Clearer preview retries**: Retry immediately shows that Studio is preparing the preview. Slow pages get time to load before Studio reports that they have no editable content.
+  - **Preview the assigned product or collection**: Studio checks the assignment before opening a product or collection template, instead of sending you straight to a removed product or an outdated collection URL.
+  - **Refresh translated content after a theme change**: When a developer syncs changes to a component’s default text or translation settings, translated storefront pages pick them up without a separate page edit.
+</Update>
+
 <Update label="SDK v6.6.1" description="November 30, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
@@ -145,6 +156,14 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   ```
 
   [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.6.1)
+</Update>
+
+<Update label="2026.11.78" description="November 30, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Fewer premature slow-preview warnings**: Saving a draft, publishing or reconnecting on the same page no longer triggers a slow-load warning just because the page was open earlier.
 </Update>
 
 <Update label="Forward v2026.11.29" description="November 29, 2026" tags={["Theme", "Forward", "Next.js"]}>
@@ -175,6 +194,18 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   Breaking for stores on Forward: the catalog, `/shop`, collections, search, the sitemap and related products list every product the store publishes and no longer require the `forward` tag. If you used the tag to hide products, unpublish them from the sales channel instead.
 
   [GitHub release](https://github.com/Weaverse/forward/releases/tag/v2026.11.29)
+</Update>
+
+<Update label="2026.11.77" description="November 29, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Improvements
+
+  - **Choose a starting theme in one list**: The Create project dialog shows blank projects and available themes together. Select a theme to see its preview and whether it is free, owned or priced separately.
+
+  #### Fixes
+
+  - **Create projects from partner themes**: Fixed an error that could stop Studio from creating a project after you chose a partner theme.
 </Update>
 
 <Update label="Pilot v2026.11.29" description="November 29, 2026" tags={["Theme", "Pilot"]}>
@@ -211,6 +242,42 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   [GitHub release](https://github.com/Weaverse/pilot/releases/tag/v2026.11.29)
 </Update>
 
+<Update label="2026.11.76" description="November 27, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Improvements
+
+  - **See which page a market uses**: The page selector labels a page **Customized** or **Uses Global**. Open **Page versions** to switch between market versions and the Global source without searching for the page again.
+
+  #### Fixes
+
+  - **Saved SEO reaches the storefront**: Saving in SEO Manager now updates the storefront without another page publish. Leave the social title or description blank to use the page’s SEO title or description instead.
+  - **Retry a failed upload**: A failed file now shows what went wrong and offers **Retry** or **Remove**. The Gallery also no longer gets stuck loading.
+</Update>
+
+<Update label="2026.11.74" description="November 26, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Support chats use your staff profile**: When you’re signed in as a verified Shopify staff member, Studio support chat uses your identity rather than the store contact’s.
+</Update>
+
+<Update label="2026.11.73" description="November 26, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### New Features
+
+  - **Delete several Page Outline items at once**: Shift-click to select a range under one parent. Use Cmd-click on Mac or Ctrl-click elsewhere to pick individual items under that parent. Studio shows how many you are deleting and asks once for confirmation. There is no undo.
+
+  #### Improvements
+
+  - **Keep saved product and collection selections**: Opening a list picker and confirming it no longer drops items outside the current search results. Remove an item by unchecking it.
+  - **Name and manage previews**: Studio suggests a name from a new preview’s address. If you remove the default preview, the oldest remaining preview becomes the default.
+  - **Know why an item has no settings**: The settings panel distinguishes a component with no settings from one missing from the preview, and points you to the relevant theme documentation.
+  - **Let a theme respond to the Studio selection**: On supported SDK versions, a theme can read which page item or theme settings group an editor has selected.
+</Update>
+
 <Update label="SDK v6.6.0" description="November 24, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
@@ -227,6 +294,36 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   If your sitemap route calls `fetchCustomPages`, catch the error and return a 5xx response, for example `503` with `Retry-After` and `Cache-Control: no-store`.
 
   [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.6.0)
+</Update>
+
+<Update label="2026.11.67" description="November 24, 2026" tags={["Studio", "API"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Keep deleted pages out of sitemaps**: The custom-page list used by storefront sitemaps no longer includes deleted pages. An unpublished draft or a cancelled schedule no longer changes a page’s last-modified date.
+</Update>
+
+<Update label="2026.11.65" description="November 24, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Search your own catalog in Ask AI**: Product searches use the connected shop’s catalog. If the catalog cannot be reached, the search returns an error rather than an empty list.
+</Update>
+
+<Update label="2026.11.63" description="November 24, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Improvements
+
+  - **Check an unconfirmed publish**: If Studio stops waiting for a publish response, use **Check publish status** to see whether that draft was published. Your editor stays open and Studio does not submit it again.
+  - **Select media from the whole tile**: Click a ready image or video in your media library to select the file, rather than aiming for a separate Select button.
+  - **Understand a preview connection error**: Studio explains when to check storefront sign-in and preview cookie settings rather than assuming the storefront is offline.
+
+  #### Fixes
+
+  - **See why a page or project could not be created**: Studio shows the reason when a custom page cannot be created or an imported project is rejected.
 </Update>
 
 <Update label="Pilot v2026.11.23" description="November 23, 2026" tags={["Theme", "Pilot"]}>
@@ -320,6 +417,39 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.5.0)
 </Update>
 
+<Update label="2026.11.62" description="November 23, 2026" tags={["Studio", "API"]}>
+  ### Weaverse Studio
+
+  #### Improvements
+
+  - **Build sitemaps for the right markets**: The custom-pages API identifies global, language-specific and market-specific pages. Language and market filters now apply across every page of results.
+
+  #### Fixes
+
+  - **Find sections for the page you’re editing**: The Add section menu puts sections specific to the current page under **Page sections**, including themes that use newer rules to choose where a section is available.
+</Update>
+
+<Update label="2026.11.60" description="November 23, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Sign back in when publishing**: If your session expires during Publish, Studio asks you to sign in instead of showing an unexplained error. You can also edit and publish the same page again without reloading it first.
+  - **Tell a missing page from an empty template**: The preview distinguishes a page that was not found from a template with nothing assigned to preview. The Add section menu stays open while the preview reconnects.
+  - **Find saved sections and translated pages**: Compatible saved sections stay searchable while the list refreshes. In Translation Manager, search for a page by name, handle or route.
+  - **See why a page handle is unavailable**: When a custom page’s handle is already taken, Studio names the page using it.
+  - **Retry an Ask AI message**: If a message fails, use **Resend last message**. You do not have to retype it, and text you’re composing stays in the message box.
+  - **Cancel a conversion score check**: Cancelling restores the previous report, if there is one. Incomplete results are marked as partial rather than offered for download as a finished report.
+</Update>
+
+<Update label="2026.11.59" description="November 20, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **See what is blocking a draft or publish**: Studio now explains scheduling conflicts and prompts you to reload when the current tab can no longer save a page. Outdated translation entries no longer block an otherwise valid publish.
+</Update>
+
 <Update label="SDK v6.4.0" description="November 20, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
@@ -338,6 +468,122 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   ```
 
   [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.4.0)
+</Update>
+
+<Update label="2026.11.58" description="November 20, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Reload before publishing an outdated draft**: Studio asks you to reload if the draft or live page changed since you opened it, rather than trying to publish the older version.
+  - **Recover from a preview startup error**: Studio retries the page list after a temporary connection failure. A preview can also start when the theme does not provide a theme settings store.
+</Update>
+
+<Update label="2026.11.57" description="November 20, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Improvements
+
+  - **Open the setup guide from a preview error**: Studio offers the project setup guide alongside **Manage previews** when a preview cannot connect.
+
+  #### Fixes
+
+  - **Retry a preview that has not finished loading**: If Studio connects but cannot finish loading the page, it offers Retry instead of treating the partial connection as a working preview.
+</Update>
+
+<Update label="2026.11.56" description="November 19, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Improvements
+
+  - **Connect a local storefront to the right Shopify store**: The setup guide explains how to link the store and pull its environment settings. Forward also shows the manual Headless setup option.
+
+  #### Fixes
+
+  - **Apply the default language on first setup**: When Translation Manager creates the project’s default language, storefront content refreshes without another save.
+</Update>
+
+<Update label="2026.11.55" description="November 19, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### New Features
+
+  - **Copy project setup steps as a prompt**: Use **Copy as prompt** for local setup or deployment. The instructions include your project ID, the selected theme and the steps for its framework, without including secret keys.
+</Update>
+
+<Update label="2026.11.53" description="November 18, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### New Features
+
+  - **Choose a default preview for your team**: In **Manage previews**, make a saved hosted preview the project default. Teammates who have not already selected a preview open that address first.
+</Update>
+
+<Update label="2026.11.52" description="November 18, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### New Features
+
+  - **Switch from a local preview to a hosted one**: If the local storefront is not responding and the project has a saved hosted preview, switch to it directly from the error screen. If you are still stuck, Studio offers live help.
+</Update>
+
+<Update label="2026.11.49" description="November 18, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Avoid showing the wrong language after a translation error**: If saved translations cannot be loaded, the page data request now reports an error rather than returning untranslated content as a successful response. Pages with no translation still use their normal fallback.
+</Update>
+
+<Update label="2026.11.48" description="November 17, 2026" tags={["Studio", "API"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Open the right template when reviewing a draft**: When an assistant returns a Studio review link for an assigned template, it now opens the assigned resource instead of falling back to the project.
+</Update>
+
+<Update label="2026.11.47" description="November 17, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### New Features
+
+  - **Connect a coding assistant to your store**: The **Connect your store** step in Agent Skills explains how to connect Claude Code, Codex or Cursor to a specific store and check the connection.
+</Update>
+
+<Update label="2026.11.46" description="November 17, 2026" tags={["Studio", "API"]}>
+  ### Weaverse Studio
+
+  #### New Features
+
+  - **Review assistant drafts before publishing**: Give a connected assistant permission to save drafts on existing published pages without granting permission to edit live content. Studio identifies assistant-saved drafts in the publish controls and Version History. You decide whether to publish or discard them.
+</Update>
+
+<Update label="2026.11.44" description="November 17, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Show template and page changes on the storefront**: Changing a template assignment or creating a localized page no longer needs a second save or publish before the storefront picks it up.
+  - **Match the settings panels to the preview**: When a preview has not connected, the Sections and settings panels explain that it is unavailable instead of saying that it stopped responding or is still starting.
+</Update>
+
+<Update label="2026.11.43" description="November 17, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Improvements
+
+  - **Recognize a private Oxygen preview**: If an Oxygen preview times out, Studio explains that the environment may require Shopify sign-in instead of simply telling you to wait for it to come online.
+</Update>
+
+<Update label="2026.11.39" description="November 15, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Improvements
+
+  - **Latest release on partner theme pages**: The Overview of a partner theme in the [Themes](https://weaverse.io/themes) gallery now shows the theme's latest release version.
+  - **Hydrogen version on partner theme pages**: The Overview also shows the Hydrogen version the theme is built on, instead of "N/A".
+  - **Changelog table of contents**: The Changelog tab lists the theme's versions as a table of contents beside the notes. Long changelogs are shortened with a **Read More** button, and following a version in the contents opens the full changelog.
 </Update>
 
 <Update label="2026.11.38" description="November 15, 2026" tags={["Studio"]}>
