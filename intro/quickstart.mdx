@@ -343,8 +343,9 @@ npm run dev
 **Problem**: Another process, such as a dev server you started earlier, is already using port 3456
 **Solutions**:
 - Run `npm run dev` as usual. The dev server prints `Port 3456 is in use, trying another one...` and starts on the next free port. Open the URL from the `➜  Local:` line, for example `http://localhost:3457`, and use it as the Preview URL in Weaverse Studio
-- To choose the port yourself, pass it after `--`: `npm run dev -- --port 3460`
-- If your `dev` script runs `shopify hydrogen dev`, the command above fails with `Flag --port can only be specified once`. Run the script's command with your port instead: `npx shopify hydrogen dev --codegen --port 3460`. If the script starts with `react-router typegen`, run `npx react-router typegen && npx shopify hydrogen dev --codegen --port 3460`
+- To choose the port yourself, check the `dev` script in `package.json` first:
+  - `vite dev` or `vp dev`: run `npm run dev -- --port 3460`
+  - `shopify hydrogen dev`: run the script's command with your port, `npx shopify hydrogen dev --codegen --port 3460`. If the script starts with `react-router typegen`, run `npx react-router typegen && npx shopify hydrogen dev --codegen --port 3460`. Don't use `npm run dev -- --port` here: it adds a second `--port` and Shopify CLI exits with `Flag --port can only be specified once`
 
 ### Environment Variables Not Working
 **Problem**: Store data or Weaverse features not working
