@@ -19,6 +19,21 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Keep the preview you chose**: The checkmark in the preview menu now stays on the address Studio is actually using.
 </Update>
 
+<Update label="SDK v6.8.1" description="December 11, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### Fixes
+
+  - **Shopify's agents.md on Oxygen**: `serveAgentsMd` now serves Shopify's own `/agents.md`, `/llms.txt` and `/llms-full.txt` on Oxygen and other Workers runtimes. Shopify rejected the request there, so the storefront served the file built from the Storefront API instead.
+  - **Faster recovery when Shopify blocks the request**: When Shopify answers `401` or `403`, the built file is cached for one minute instead of an hour and the status is logged, so Shopify's file replaces it soon after Shopify answers again.
+
+  #### Upgrade
+
+  Update `@weaverse/hydrogen` to `6.8.1`. No code changes are needed.
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.8.1)
+</Update>
+
 <Update label="Forward v2026.12.8" description="December 8, 2026" tags={["Theme", "Forward", "Next.js"]}>
   ### Weaverse Forward Theme
 
