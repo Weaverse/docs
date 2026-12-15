@@ -86,6 +86,7 @@ createSchema({
   childTypes?: string[]
   presets?: Omit<ComponentPresets, 'type'>
   limit?: number
+  previewImage?: string
   enabled?: boolean | ((context: ComponentAvailabilityContext) => boolean)
   /** @deprecated Use `enabled` instead */
   enabledOn?: {
@@ -144,6 +145,35 @@ export let schema = createSchema({
 - **Preview language.** Data includes current edits and the translations for the preview's content language, and labels update as either changes.
 - **Plain text, synchronously.** Return a string, `null` or `undefined`. Don't return JSX, HTML or a Promise, and don't cause side effects. Blank results, thrown errors and async results show the title alone.
 - **Display only.** The label is computed in the storefront preview and never saved to your content.
+
+### `previewImage`
+
+```ts
+previewImage?: string
+```
+
+`previewImage` is the URL of a static image that shows what the section looks like. Studio shows it in the **Add Section** picker as soon as a merchant hovers the section, instead of waiting for a live preview of the section to load.
+
+If a schema has no `previewImage`, or the image fails to load, Studio falls back to the live preview, so existing sections keep working without changes.
+
+```ts
+export let schema = createSchema({
+  type: 'image-banner',
+  title: 'Image banner',
+  previewImage: 'https://cdn.example.com/section-previews/image-banner.v1.webp',
+  settings: [],
+})
+```
+
+**Image guidelines:**
+- Use an absolute URL. Studio loads the image from its own domain, so a relative path does not resolve to your storefront.
+- Show the whole section as it looks on desktop, at its natural aspect ratio. Most sections are landscape; tall sections such as heroes can be close to square. Don't force a fixed frame.
+- Export the image about `600px` wide, so it stays sharp in the picker on high-density screens. Use WebP to keep the file small.
+- Host the image on a CDN, and put a version in the file name (for example `image-banner.v2.webp`) when the image changes, so cached copies refresh.
+
+<Note>
+  `previewImage` requires `@weaverse/hydrogen` 6.9.0 or later (`@weaverse/schema` 0.21.0).
+</Note>
 
 ### `settings`
 
