@@ -19,6 +19,23 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Keep the preview you chose**: The checkmark in the preview menu now stays on the address Studio is actually using.
 </Update>
 
+<Update label="CLI v5.10.1" description="December 15, 2026" tags={["CLI"]}>
+  ### Weaverse CLI
+
+  #### Fixes
+
+  - **Clear Shopify setup for themes without a demo store**: When a theme's generated `.env` still has placeholder Shopify values, `create` no longer says the demo store works out of the box. It lists the keys to set in `.env` (`PUBLIC_STORE_DOMAIN` and `PUBLIC_STOREFRONT_API_TOKEN`) without printing their values, and `--dev` doesn't start the development server until they are set. Themes that ship a working demo store, such as Pilot, behave as before.
+  - **Updated Forward demo link**: The `forward` template now links to the current Forward demo store.
+
+  #### Upgrade
+
+  ```bash
+  npx @weaverse/cli@latest create
+  ```
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/%40weaverse/cli%405.10.1)
+</Update>
+
 <Update label="SDK v6.8.1" description="December 11, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
