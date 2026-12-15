@@ -19,6 +19,36 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Keep the preview you chose**: The checkmark in the preview menu now stays on the address Studio is actually using.
 </Update>
 
+<Update label="SDK v6.9.0" description="December 15, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### New Features
+
+  - **Section preview images in schemas**: `createSchema` from `@weaverse/hydrogen` now accepts the optional `previewImage` field from `@weaverse/schema` 0.21.0. Schemas without it work as before.
+
+  #### Upgrade
+
+  Update `@weaverse/hydrogen` to `6.9.0`. No code changes are needed.
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.9.0)
+</Update>
+
+<Update label="@weaverse/schema 0.21.0" description="December 15, 2026" tags={["SDK"]}>
+  ### Weaverse SDKs
+
+  #### New Features
+
+  - **Section preview images**: component schemas accept an optional `previewImage`, a URL of a static image that shows what the section looks like, for upcoming section previews in Studio. The component manifest keeps the field, and schemas without it are unchanged.
+
+  #### Upgrade
+
+  ```bash
+  npm install @weaverse/schema@0.21.0
+  ```
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/%40weaverse/schema%400.21.0)
+</Update>
+
 <Update label="CLI v5.10.1" description="December 15, 2026" tags={["CLI"]}>
   ### Weaverse CLI
 
