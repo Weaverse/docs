@@ -249,20 +249,26 @@ rather than Weaverse's hosted sign-in. Claude Code can use the plugin above.
 
   <Tab title="opencode">
     opencode reads `opencode.json` (project) or
-    `~/.config/opencode/opencode.json` (global) with an `mcp` block:
+    `~/.config/opencode/opencode.json` (global); use `opencode.jsonc` instead
+    where that file exists. Add the server under `mcp.servers`:
 
     ```json
     {
       "$schema": "https://opencode.ai/config.json",
       "mcp": {
-        "weaverse": {
-          "type": "local",
-          "command": ["npx", "-y", "@weaverse/mcp"],
-          "environment": { "WEAVERSE_API_KEY": "your-key" }
+        "servers": {
+          "weaverse": {
+            "type": "local",
+            "command": ["npx", "-y", "@weaverse/mcp"],
+            "environment": { "WEAVERSE_API_KEY": "your-key" }
+          }
         }
       }
     }
     ```
+
+    If your file already lists its servers directly under `mcp`, add `weaverse`
+    there instead.
   </Tab>
 
   <Tab title="Codex">
@@ -277,16 +283,21 @@ rather than Weaverse's hosted sign-in. Claude Code can use the plugin above.
   </Tab>
 
   <Tab title="VS Code">
-    Add to `.vscode/mcp.json` (or your user `mcp.json`). VS Code uses a top-level
-    `servers` key (not `mcpServers`):
+    GitHub Copilot in VS Code reads `~/.copilot/mcp-config.json` (global; in
+    `$COPILOT_HOME` when that is set) or `.mcp.json` at the workspace root
+    (per-project), each with a top-level `mcpServers` key. It doesn't read
+    `.vscode/mcp.json` or a profile `mcp.json` directly: those files use the
+    `servers` format of VS Code's deprecated Local harness.
 
     ```json
     {
-      "servers": {
+      "mcpServers": {
         "weaverse": {
+          "type": "stdio",
           "command": "npx",
           "args": ["-y", "@weaverse/mcp"],
-          "env": { "WEAVERSE_API_KEY": "your-key" }
+          "env": { "WEAVERSE_API_KEY": "your-key" },
+          "tools": ["*"]
         }
       }
     }
