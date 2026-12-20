@@ -254,8 +254,9 @@ export let schema = createSchema({
 **Image guidelines:**
 - Use an absolute URL. Studio loads the image from its own domain, so a relative path does not resolve to your storefront.
 - Show the whole section as it looks on desktop, at its natural aspect ratio. Most sections are landscape; tall sections such as heroes can be close to square. Don't force a fixed frame.
-- Export the image about `600px` wide, so it stays sharp in the picker on high-density screens. Use WebP to keep the file small.
-- Host the image on a CDN, and put a version in the file name (for example `image-banner.v2.webp`) when the image changes, so cached copies refresh.
+- Export the image at the full desktop width the section is designed at (about `1440px`), in high quality.
+- Host it on the Shopify CDN (`cdn.shopify.com`) when you can, for example in your store's **Content → Files**. Studio then requests a resized copy for the picker (`width=300` and `width=600` for high-density screens), so the size of the original file doesn't matter. Images on other hosts are loaded as-is: export those about `600px` wide and compress them (for example as WebP).
+- Put a version in the file name (for example `image-banner.v2.webp`) and bump it when the image changes, so cached copies refresh.
 
 <Note>
   `previewImage` requires `@weaverse/hydrogen` 6.9.0 or later (`@weaverse/schema` 0.21.0).
