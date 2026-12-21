@@ -19,6 +19,22 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Keep the preview you chose**: The checkmark in the preview menu now stays on the address Studio is actually using.
 </Update>
 
+<Update label="CLI v5.10.2" description="December 21, 2026" tags={["CLI"]}>
+  ### Weaverse CLI
+
+  #### Fixes
+
+  - **Fresh projects install the versions the theme was tested with**: `create` now keeps the theme's `package-lock.json` and installs with `npm ci`, so new Maison, Naturelle and Aspen projects no longer fail at `npm run dev` with a missing `activeAnimations` export from `motion-dom`. If the lockfile and `package.json` disagree, the install stops and shows npm's error instead of resolving different versions. Themes without a lockfile install as before, with a warning.
+
+  #### Upgrade
+
+  ```bash
+  npx @weaverse/cli@latest create
+  ```
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/%40weaverse/cli%405.10.2)
+</Update>
+
 <Update label="SDK v6.9.0" description="December 15, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
