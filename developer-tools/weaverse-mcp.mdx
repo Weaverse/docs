@@ -1,14 +1,14 @@
 ---
 title: "Weaverse MCP"
-description: "Connect Claude, ChatGPT and other AI agents to Weaverse: search the docs and work with your own store over the Content API using the Model Context Protocol"
+description: "Connect Claude, ChatGPT, Shopify Shell and other AI agents to Weaverse to search the docs and work with your own store over the Model Context Protocol"
 published: true
 ---
 
 # Weaverse MCP
 
-The Weaverse MCP server connects AI tools (Cursor, Claude, Codex, and any other
-[Model Context Protocol](https://modelcontextprotocol.io) client) to Weaverse. It
-does two things:
+The Weaverse MCP server connects AI tools (Claude, ChatGPT, Shopify Shell, Cursor,
+Codex, and any other [Model Context Protocol](https://modelcontextprotocol.io)
+client) to Weaverse. It does two things:
 
 1. **Docs** — search the Weaverse documentation and knowledge base.
 2. **Your account** — read your own Weaverse projects, pages, theme settings, and
@@ -93,6 +93,15 @@ below. Installing skills does not approve store access.
     key is needed. Follow the [app connection steps](#hosted-connector-for-claude-and-chatgpt)
     below; workspace policies may require an owner to add it first.
   </Tab>
+  <Tab title="Shopify Shell">
+    In [Shell](https://shell.app), open **Settings → Connections** and select
+    **Add custom MCP server**. Paste `https://mcp.weaverse.io/mcp` into
+    **Server URL** and select **Connect**. Sign in with your Shopify store and
+    review the requested access. No CLI install or API key is needed.
+
+    Weaverse live edits skip Shell's own drafts. Read
+    [Using Shopify Shell](#using-shopify-shell) before you grant edit access.
+  </Tab>
 </Tabs>
 
 After connecting, ask the agent to call `list_projects` and check that only your
@@ -104,8 +113,8 @@ Revoke local-server keys under **API Keys** on the same page.
 
 <CardGroup cols={3}>
   <Card title="Hosted Sign-In" icon="plug">
-    Claude Code, Claude and ChatGPT use `https://mcp.weaverse.io/mcp`. Each store
-    signs in and approves its own access.
+    Claude, ChatGPT, Claude Code and Shopify Shell use
+    `https://mcp.weaverse.io/mcp`. Each store signs in and approves its own access.
   </Card>
   <Card title="@weaverse/mcp (local)" icon="terminal">
     Runs on your machine via `npx` with a Content API key. For Codex, Cursor,
@@ -117,10 +126,11 @@ Revoke local-server keys under **API Keys** on the same page.
   </Card>
 </CardGroup>
 
-## Hosted connector for Claude and ChatGPT
+## Hosted Connector {#hosted-connector-for-claude-and-chatgpt}
 
-The hosted connector runs the same tools as `@weaverse/mcp` at
-`https://mcp.weaverse.io/mcp`. It never uses an API key. Each store signs in and
+Claude, ChatGPT, Claude Code and Shopify Shell connect here. The hosted connector
+runs the same tools as `@weaverse/mcp` at `https://mcp.weaverse.io/mcp`. It never
+uses an API key. Each store signs in and
 approves access itself, and every request is limited to that store. Every
 hosted request needs that sign-in, even documentation search; use the
 docs-only MCP if you want docs without connecting a store.
@@ -148,6 +158,9 @@ docs-only MCP if you want docs without connecting a store.
       [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt)
       guide). Install the resulting plugin, then select it with **@** in a new
       conversation. Workspace policies may restrict custom MCP servers.
+    - **Shopify Shell**: open **Settings → Connections**, select **Add custom
+      MCP server**, paste `https://mcp.weaverse.io/mcp` into **Server URL** and
+      select **Connect**.
   </Step>
   <Step title="Sign in with your store">
     You are sent to Weaverse. Sign in with the Shopify account that owns the
@@ -166,6 +179,14 @@ docs-only MCP if you want docs without connecting a store.
     `list_projects` and shows only your store's projects.
   </Step>
 </Steps>
+
+### Using Shopify Shell
+
+By default, Shell keeps its own changes in a draft until you apply them. Weaverse
+edits don't go through that draft: with **Edit live content** granted, a change
+reaches your storefront as soon as the tool runs. To review changes first, grant
+only **Save page drafts for review**, ask Shell to save a Weaverse page draft, and
+publish it from Studio.
 
 ### Permissions
 
