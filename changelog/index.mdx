@@ -8,15 +8,12 @@ published: true
 
 Stay up-to-date with the latest features, improvements, and bug fixes across the entire Weaverse ecosystem.
 
-<Update label="2026.12.2-2" description="December 2, 2026" tags={["Studio"]}>
+<Update label="2026.12.22" description="December 22, 2026" tags={["Studio"]}>
   ### Weaverse Studio
 
-  #### Fixes
+  #### New Features
 
-  - **Keep recent edits when the preview refreshes**: An older preview no longer brings back a section you removed or replaces a setting you just changed, including when you edit again after publishing.
-  - **Check whether a timed-out publish finished**: If publishing a page draft times out, Studio offers **Check publish status** instead of telling you the publish failed. Checking does not publish the draft a second time.
-  - **Keep selections while searching**: The resource picker keeps checked items visible while a search runs and shows results for the last search you typed.
-  - **Keep the preview you chose**: The checkmark in the preview menu now stays on the address Studio is actually using.
+  - **Connect Shopify Shell to Weaverse**: In Shell, open **Settings → Connections → Add custom MCP server**, paste `https://mcp.weaverse.io/mcp` and sign in with your store. Shell can then list your Weaverse projects and read their pages.
 </Update>
 
 <Update label="CLI v5.10.2" description="December 21, 2026" tags={["CLI"]}>
@@ -208,6 +205,17 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   In a Next.js theme, add `app/agents.md/route.ts` and `app/llms.txt/route.ts` that export a `GET` handler returning `serveAgentsMd({ request, storefront })`.
 
   [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.7.0)
+</Update>
+
+<Update label="2026.12.2-2" description="December 2, 2026" tags={["Studio"]}>
+  ### Weaverse Studio
+
+  #### Fixes
+
+  - **Keep recent edits when the preview refreshes**: An older preview no longer brings back a section you removed or replaces a setting you just changed, including when you edit again after publishing.
+  - **Check whether a timed-out publish finished**: If publishing a page draft times out, Studio offers **Check publish status** instead of telling you the publish failed. Checking does not publish the draft a second time.
+  - **Keep selections while searching**: The resource picker keeps checked items visible while a search runs and shows results for the last search you typed.
+  - **Keep the preview you chose**: The checkmark in the preview menu now stays on the address Studio is actually using.
 </Update>
 
 <Update label="2026.12.1" description="December 1, 2026" tags={["Studio"]}>
