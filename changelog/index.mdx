@@ -16,6 +16,33 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Connect Shopify Shell to Weaverse**: In Shell, open **Settings → Connections → Add custom MCP server**, paste `https://mcp.weaverse.io/mcp` and sign in with your store. Shell can then list your Weaverse projects and read their pages.
 </Update>
 
+<Update label="Forward v2026.12.23" description="December 23, 2026" tags={["Theme", "Forward", "Next.js"]}>
+  ### Weaverse Forward Theme
+
+  #### New Features
+
+  - **Shopify discount links**: A link such as `/discount/SAVE10?redirect=/shop` applies the code to the shopper's cart, or to a new one, and sends them on. The cart page lists the codes that apply.
+  - **Shopify app proxy pages**: Pages that Shopify apps serve under `/apps`, `/a`, `/community` or `/tools` can open on your storefront. Set `APP_PROXY_PREFIXES` to the prefixes your trusted apps use, for example `apps,a`. It is off by default, and the cart and customer session cookies are never forwarded.
+  - **Standard collection and search events**: Collection, all-products and search pages send Shopify's standard collection view, collection update and search update events.
+
+  #### Improvements
+
+  - **Shopify product search**: The search page uses the Storefront API's product search in the shopper's market, with the store's total count and pagination. Ranking and matching are now Shopify's, so results can differ from before.
+  - **Shopify's filter and sort URLs**: Catalog pages use Shopify's own parameters, such as `filter.v.price.gte=10` and `sort_by=price-ascending`. Old catalog URLs redirect to the new form in every market.
+
+  #### Fixes
+
+  - **Invalid page links**: A catalog or search URL with an invalid page cursor shows the first page instead of an error.
+  - **Links in articles, pages and policies**: Links with a query or fragment keep it, and no longer hide the whole page.
+  - **Emptying a cart with a discount code**: Screen readers no longer hear that the code was rejected.
+
+  #### Upgrade
+
+  Breaking for storefronts with their own code on catalog URLs: code that reads or writes `sort`, `price-min`, `price-max` or JSON `filter.*` parameters needs to move to Shopify's parameters.
+
+  [GitHub release](https://github.com/Weaverse/forward/releases/tag/v2026.12.23)
+</Update>
+
 <Update label="SDK v6.10.0" description="December 23, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
