@@ -79,6 +79,10 @@ routes: {
 
 For example, Studio opens collection `summer` at `/shop/summer` and article `hello` from blog `news` at `/journal/hello`. Forward's article route does not include the blog segment. A theme that needs both segments can instead declare `ARTICLE: '/blogs/:blog/:handle'`.
 
+<Note>
+  `routes` is separate from Hydrogen's `defineShopifyRouteTemplates`: Hydrogen's templates drive your storefront's links and redirects, and `routes` tells Studio which page to open. On Next.js, [`toThemeRoutes`](/nextjs/studio#theme-routes) builds one from the other.
+</Note>
+
 ### Supported Keys and Patterns
 
 The supported keys are `INDEX`, `PRODUCT`, `ALL_PRODUCTS`, `COLLECTION`, `COLLECTION_LIST`, `PAGE`, `BLOG`, and `ARTICLE`. `CUSTOM` pages already carry their own path, and `*` is not a route key. TypeScript checks the keys, while pattern values remain strings. The route types are exported by `@weaverse/schema` 0.18.0+; `@weaverse/hydrogen` 6 doesn't re-export them from any entry, so import them from `@weaverse/schema`:
