@@ -189,8 +189,28 @@ export let themeSchema: WeaverseNextThemeSchema = {
 
 - A pattern is an absolute path of static segments and whole `:param` segments.
 - `:handle` is the page's own handle (product, collection, page, blog or article). `:blog` is an article's blog handle.
+- Use these exact names. Studio doesn't recognize Hydrogen's `:productHandle` or `:collectionHandle`, and falls back to Shopify's path.
 - Declare only the routes that differ from the Shopify convention. Studio uses the convention for every key you leave out, and for a pattern it cannot fill.
 - `CUSTOM` pages carry their own path and cannot take a pattern.
+
+If you already declare your paths for Hydrogen with `defineShopifyRouteTemplates`, build `routes` from them with `toThemeRoutes` (`@weaverse/hydrogen` 6.11.0+) instead of writing them twice:
+
+```ts
+import { defineShopifyRouteTemplates } from '@shopify/hydrogen'
+import { toThemeRoutes } from '@weaverse/hydrogen/next'
+
+let routeTemplates = defineShopifyRouteTemplates({
+  collection: '/shop/:collectionHandle',
+})
+
+// In the theme schema:
+routes: toThemeRoutes(routeTemplates, {
+  ALL_PRODUCTS: '/shop',
+  ARTICLE: '/journal/:handle',
+}),
+```
+
+It renames Hydrogen's parameters for you. The second argument adds or replaces routes, and uses Studio's names. You need it for all products, which Hydrogen has no template for, and for article paths without the blog.
 
 The schema's `routes` key is typed as `ThemeRoutes`. Studio reads routes from the theme schema the preview sends in design mode, starting with release [2026.10.22](/changelog).
 
