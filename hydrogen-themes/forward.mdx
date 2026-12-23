@@ -43,6 +43,34 @@ Open [http://localhost:3333](http://localhost:3333). Forward always runs against
 
 For a step-by-step setup, including connecting Weaverse Studio, see the **[Next.js Quickstart](/nextjs/quickstart)**. When you're ready to go live, see **[Deploy to Vercel](/guides/deployment/vercel)**.
 
+## Discount Links
+
+---
+
+Shopify discount links work on your storefront, so you can share a code in an email or an ad:
+
+```text
+https://your-store.com/discount/SAVE10?redirect=/shop
+```
+
+The link applies the code to the shopper's cart, or to a new one, then opens the page in `redirect`. The cart page lists the codes that apply. There is nothing to set up.
+
+## Shopify App Pages
+
+---
+
+Some Shopify apps, such as reviews, wishlists or loyalty programs, serve their own pages from app proxy URLs: `/apps/*`, `/a/*`, `/community/*` or `/tools/*`. To open them on your storefront, list the prefixes your apps use in `APP_PROXY_PREFIXES`:
+
+```bash
+APP_PROXY_PREFIXES=apps,a
+```
+
+It is off by default.
+
+<Warning>
+  App pages run on your storefront's own domain. List only prefixes used by apps you trust. Forward never sends them the cart and customer session cookies.
+</Warning>
+
 ## Available Sections
 
 ---
@@ -102,7 +130,7 @@ Browse the full, up-to-date list in [`src/sections`](https://github.com/Weaverse
 
 | Path | What lives there |
 | --- | --- |
-| `src/app/[locale]/` | App Router routes, one segment per market. The default market has no URL prefix. |
+| `src/app/[mode]/[locale]/` | App Router routes, one segment per market. The default market has no URL prefix. |
 | `src/app/api/weaverse/revalidate/` | The route Studio calls to re-run a section's loader after an edit. |
 | `src/sections/` | Weaverse sections. Each one exports its component and its `schema`, and some have a server `loader`. |
 | `src/lib/weaverse/` | The Weaverse wiring: server client, component registries, root provider and theme schema. |
