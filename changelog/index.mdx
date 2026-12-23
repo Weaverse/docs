@@ -16,6 +16,22 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Connect Shopify Shell to Weaverse**: In Shell, open **Settings → Connections → Add custom MCP server**, paste `https://mcp.weaverse.io/mcp` and sign in with your store. Shell can then list your Weaverse projects and read their pages.
 </Update>
 
+<Update label="SDK v6.10.1" description="December 23, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### Fixes
+
+  - **Pages keep their own language under load**: when several visitors opened the same page in different languages at the same moment, a section that was still loading its data could show another language's content. Each server render now keeps its own section data. This affects React Router and Next.js storefronts.
+  - **Translation edits stay in the Studio preview**: selecting another product variant while translating no longer hides your edits or stops new ones from showing.
+  - **Translation edits show in shared and new sections**: the preview now updates when you translate a global section used by more than one page, or a section you haven't published yet.
+
+  #### Upgrade
+
+  Update `@weaverse/hydrogen` to `6.10.1`. Most storefronts need no code changes. If your code reads the static `Weaverse.itemInstances` during server rendering, read `itemInstances` from `useWeaverse()` instead.
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.10.1)
+</Update>
+
 <Update label="Forward v2026.12.23" description="December 23, 2026" tags={["Theme", "Forward", "Next.js"]}>
   ### Weaverse Forward Theme
 
