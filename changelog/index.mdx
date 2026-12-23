@@ -16,6 +16,42 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Connect Shopify Shell to Weaverse**: In Shell, open **Settings → Connections → Add custom MCP server**, paste `https://mcp.weaverse.io/mcp` and sign in with your store. Shell can then list your Weaverse projects and read their pages.
 </Update>
 
+<Update label="Pilot v2026.12.23" description="December 23, 2026" tags={["Theme", "Pilot"]}>
+  ### Weaverse Pilot Theme
+
+  #### New Features
+
+  - **Section preview images**: every Pilot section shows a preview image in Studio's Add Section picker.
+  - **Quick shop button text as a translation**: the text is now translated like the rest of the storefront, from the theme settings.
+
+  #### Improvements
+
+  - **Translated markets**: color swatches, size buttons, collection filters and product image grouping work when option names are translated. Switching markets keeps the selected variant.
+  - **Collection ID in Google Tag Manager**: the `collection_viewed` event includes `collection_id`, which is the same in every market.
+  - **Node.js 26**: Pilot accepts Node.js 26 alongside 22.22 and 24.11.
+
+  #### Fixes
+
+  - **Pages keep their own language under load**: visitors opening the same page in different languages at the same moment no longer get another language's content.
+  - **Translation edits stay in the Studio preview**: selecting another product variant no longer hides them.
+  - **Filter settings in the mobile drawer**: the collection filter drawer follows the page's filter settings instead of always using the defaults.
+  - **Links on translated markets**: menu links, redirects, structured data and blog share links point to the right market and page.
+  - **Homepage description**: the homepage uses the store's own description instead of demo text.
+  - **Agent instructions on Oxygen**: `/agents.md`, `/llms.txt` and `/llms-full.txt` serve Shopify's file.
+  - **Project creation on Windows**: creating a project from Pilot no longer fails on a symlink.
+
+  #### Upgrade
+
+  Breaking for themes built on Pilot:
+
+  - Badge, quick shop, footer and announcement bar text saved in the old theme settings no longer shows, and Pilot's default text appears instead. Publish your text in the Translation Manager before deploying. See the [upgrade guide](https://github.com/Weaverse/pilot/blob/v2026.12.23/.guides/theme-upgrades/move-theme-text-to-translation-manager.md).
+  - The `OPTIONS_AS_*` lists moved from `app/components/product/product-option-values.tsx` to `app/utils/product.ts`. Move any option names you added.
+
+  Stores that changed the collection filter settings will see their mobile filter drawer change to match the sidebar.
+
+  [GitHub release](https://github.com/Weaverse/pilot/releases/tag/v2026.12.23)
+</Update>
+
 <Update label="SDK v6.10.1" description="December 23, 2026" tags={["SDK", "Hydrogen"]}>
   ### Weaverse SDKs
 
