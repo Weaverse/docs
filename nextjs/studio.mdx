@@ -189,6 +189,7 @@ export let themeSchema: WeaverseNextThemeSchema = {
 
 - A pattern is an absolute path of static segments and whole `:param` segments.
 - `:handle` is the page's own handle (product, collection, page, blog or article). `:blog` is an article's blog handle.
+- Use these exact names. Studio doesn't recognize Hydrogen's `:productHandle` or `:collectionHandle`, and falls back to Shopify's path.
 - Declare only the routes that differ from the Shopify convention. Studio uses the convention for every key you leave out, and for a pattern it cannot fill.
 - `CUSTOM` pages carry their own path and cannot take a pattern.
 
