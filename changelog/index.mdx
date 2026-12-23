@@ -16,6 +16,27 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Connect Shopify Shell to Weaverse**: In Shell, open **Settings → Connections → Add custom MCP server**, paste `https://mcp.weaverse.io/mcp` and sign in with your store. Shell can then list your Weaverse projects and read their pages.
 </Update>
 
+<Update label="SDK v6.11.0" description="December 23, 2026" tags={["SDK", "Hydrogen", "Next.js"]}>
+  ### Weaverse SDKs
+
+  #### New Features
+
+  - **Declare your storefront's paths once on Next.js**: `toThemeRoutes` from `@weaverse/hydrogen/next` builds the theme schema's `routes` from Hydrogen's route templates, so Studio's page selector follows the same paths as your storefront. The second argument adds or replaces routes.
+
+    ```ts
+    routes: toThemeRoutes(ROUTE_TEMPLATES, {
+      ALL_PRODUCTS: "/shop",
+      ARTICLE: "/journal/:handle",
+    }),
+    ```
+
+  #### Upgrade
+
+  Update `@weaverse/hydrogen` to `6.11.0`. No code changes are needed.
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.11.0)
+</Update>
+
 <Update label="Pilot v2026.12.23" description="December 23, 2026" tags={["Theme", "Pilot"]}>
   ### Weaverse Pilot Theme
 
