@@ -16,6 +16,24 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Connect Shopify Shell to Weaverse**: In Shell, open **Settings → Connections → Add custom MCP server**, paste `https://mcp.weaverse.io/mcp` and sign in with your store. Shell can then list your Weaverse projects and read their pages.
 </Update>
 
+<Update label="SDK v6.10.0" description="December 23, 2026" tags={["SDK", "Hydrogen"]}>
+  ### Weaverse SDKs
+
+  #### New Features
+
+  - **Find a section by its type**: `useItemInstance` now accepts `{ type }`, so a section can read the settings of another section on the same page without knowing its instance ID. It returns the first match in page order, or `null` when the page has none. You can also pass `{ id }`, and existing calls work as before.
+
+    ```tsx
+    let filters = useItemInstance({ type: "mc--filters" });
+    ```
+
+  #### Upgrade
+
+  Update `@weaverse/hydrogen` to `6.10.0`. No code changes are needed.
+
+  [GitHub release](https://github.com/Weaverse/weaverse/releases/tag/v6.10.0)
+</Update>
+
 <Update label="CLI v5.10.2" description="December 21, 2026" tags={["CLI"]}>
   ### Weaverse CLI
 
