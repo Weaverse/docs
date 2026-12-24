@@ -436,10 +436,6 @@ export let schema = createSchema({
   Keep `enabledOn.groups` on a component that is listed in another component's `childTypes` and must still appear as a section. `enabled` does not replace that opt-in. See [Standalone and Nested Components](#standalone-and-nested-components).
 </Warning>
 
-<Note>
-  Until [Weaverse/builder#3454](https://github.com/Weaverse/builder/issues/3454) ships, Studio's **Page sections** grouping in the Add Section menu still reads `enabledOn.pages`, so a page-specific section that uses only `enabled` is listed with the general sections. Availability is the same either way.
-</Note>
-
 ## Conditional Inputs
 
 An input's `condition` shows it only when the condition matches. Use a function, which receives the component's current data. `condition` isn't typed per component, so annotate `data` yourself (strict TypeScript otherwise reports an implicit `any`):

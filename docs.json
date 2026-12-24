@@ -454,6 +454,14 @@
       "destination": "/guides/deployment"
     },
     {
+      "source": "/deployment/oxygen",
+      "destination": "/guides/deployment/oxygen"
+    },
+    {
+      "source": "/deployment/docker",
+      "destination": "/guides/deployment/docker"
+    },
+    {
       "source": "/oxygen-deployment",
       "destination": "/guides/deployment/oxygen"
     },
