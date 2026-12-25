@@ -37,8 +37,8 @@ below. Installing skills does not approve store access.
     This adds Weaverse's repository-hosted marketplace and installs the
     `weaverse` plugin at user scope. Start a new Claude Code session, open
     `/mcp` and authenticate Weaverse. Sign in with your Shopify store and review
-    the requested access. Leave optional permissions unchecked for read-only
-    use. Plugin skills use names such as `/weaverse:setup-weaverse-project`.
+    the requested access. Uncheck the optional permissions for read-only use.
+    Plugin skills use names such as `/weaverse:setup-weaverse-project`.
 
     Already installed the skills? Keep them and add only the hosted server in
     your current project:
@@ -58,10 +58,16 @@ below. Installing skills does not approve store access.
     npx skills add Weaverse/shopify-hydrogen-skills --skill '*' --agent codex
     ```
 
-    Then create a Content API key in
-    [Dashboard → Account → API Keys](https://studio.weaverse.io/dashboard/account)
-    and use the [local Codex configuration](#client-configuration)
-    below. Codex uses `@weaverse/mcp` locally, not the hosted sign-in URL.
+    Then add the hosted MCP server from your terminal:
+
+    ```bash
+    codex mcp add weaverse --url https://mcp.weaverse.io/mcp
+    ```
+
+    Codex opens the sign-in page. If it doesn't, run `codex mcp login weaverse`.
+    Sign in with your Shopify store and review the requested access. Uncheck the
+    optional permissions for read-only use, then start a new Codex session. No
+    Content API key is needed.
   </Tab>
   <Tab title="Cursor">
     Keep the skills install:
@@ -113,12 +119,12 @@ Revoke local-server keys under **API Keys** on the same page.
 
 <CardGroup cols={3}>
   <Card title="Hosted Sign-In" icon="plug">
-    Claude, ChatGPT, Claude Code and Shopify Shell use
+    Claude, ChatGPT, Claude Code, Codex and Shopify Shell use
     `https://mcp.weaverse.io/mcp`. Each store signs in and approves its own access.
   </Card>
   <Card title="@weaverse/mcp (local)" icon="terminal">
-    Runs on your machine via `npx` with a Content API key. For Codex, Cursor,
-    VS Code and other local MCP clients.
+    Runs on your machine via `npx` with a Content API key. For Cursor, VS Code
+    and other local MCP clients.
   </Card>
   <Card title="Docs-only MCP" icon="globe">
     `https://docs.weaverse.io/mcp`. Documentation search only, with no store
@@ -128,8 +134,8 @@ Revoke local-server keys under **API Keys** on the same page.
 
 ## Hosted Connector {#hosted-connector-for-claude-and-chatgpt}
 
-Claude, ChatGPT, Claude Code and Shopify Shell connect here. The hosted connector
-runs the same tools as `@weaverse/mcp` at `https://mcp.weaverse.io/mcp`. It never
+Claude, ChatGPT, Claude Code, Codex and Shopify Shell connect here. The hosted
+connector runs the same tools as `@weaverse/mcp` at `https://mcp.weaverse.io/mcp`. It never
 uses an API key. Each store signs in and
 approves access itself, and every request is limited to that store. Every
 hosted request needs that sign-in, even documentation search; use the
@@ -139,10 +145,10 @@ docs-only MCP if you want docs without connecting a store.
   **Edits are live.** The hosted connector offers the nine read tools to every
   connection. The six edit tools appear only if you grant the edit permission
   (`content:write`), and `delete_pages` also needs the delete permission
-  (`content:delete`). Edits change your live storefront immediately, so grant
-  edit permission only when you want the assistant to make changes. Weaverse
-  is not yet listed in the Claude or ChatGPT app directories, so add the URL
-  yourself as shown below.
+  (`content:delete`). Edits change your live storefront immediately, so uncheck
+  **Edit live content** on the approval screen unless you want the assistant to
+  make them. Weaverse is not yet listed in the Claude or ChatGPT app
+  directories, so add the URL yourself as shown below.
 </Warning>
 
 <Steps>
@@ -170,9 +176,10 @@ docs-only MCP if you want docs without connecting a store.
   <Step title="Approve access">
     The approval screen shows the app asking, your store, and where it sends you
     back. Reading your projects, pages and theme settings is always included.
-    Every other permission the assistant requests is a separate checkbox, off
-    by default, so leave edit permission unchecked for read-only use. Choose
-    **Approve** or **Deny**.
+    Every other permission the assistant requests is a separate checkbox. For
+    Claude, ChatGPT, Claude Code, Codex and Shopify Shell the boxes start checked,
+    so uncheck what you don't want the assistant to do. For an app Weaverse hasn't
+    verified, they start unchecked. Choose **Approve** or **Deny**.
   </Step>
   <Step title="Try a read">
     Ask "Which Weaverse projects does my store have?" The assistant calls
@@ -182,8 +189,8 @@ docs-only MCP if you want docs without connecting a store.
 
 ### Using Shopify Shell
 
-To review Shell's changes before they go live, check **Save page drafts for
-review** when you approve access and leave **Edit live content** unchecked. Shell
+To review Shell's changes before they go live, keep **Save page drafts for
+review** checked when you approve access and uncheck **Edit live content**. Shell
 can then save a draft of a published page in Weaverse. Your storefront doesn't
 change until you review that draft and publish it in Studio.
 
@@ -191,8 +198,8 @@ That draft is separate from Shell's own draft, which by default holds Shell's
 changes until you apply them. Live edits skip both: with **Edit live content**
 granted, a change reaches your storefront as soon as the tool runs.
 
-Both permissions start unchecked. Leave them that way if you only want Shell to
-read your pages.
+Both permissions start checked. Uncheck both if you only want Shell to read your
+pages.
 
 ### Permissions
 
@@ -204,7 +211,7 @@ read your pages.
 | `content:delete` | "Delete content" checkbox | Additionally needed for `delete_pages`. If you ask to delete without it, the assistant asks you to approve it. |
 
 The connector's tools never use publishing, project-management or translation
-permissions. Leave those unchecked if an assistant requests them.
+permissions. Uncheck those if an assistant requests them.
 
 Access tokens last one hour and are renewed automatically while the connection
 is active. If the store uninstalls Weaverse, every connection stops working
@@ -225,14 +232,15 @@ immediately.
 
 ## Install & configure `@weaverse/mcp` (local)
 
-For Codex, Cursor and other local MCP clients, create a Content API key in
+For Cursor and other local MCP clients, create a Content API key in
 [Dashboard → Account → API Keys](https://studio.weaverse.io/dashboard/account).
 Merge the matching configuration below into your existing file; replace
 `your-key` with that key. Keep it private and out of version control. Requires
 Node.js and npm; restart your agent after saving.
 
 The key is optional only for docs-only use. These clients use the local server
-rather than Weaverse's hosted sign-in. Claude Code can use the plugin above.
+rather than Weaverse's hosted sign-in. Claude Code and Codex can
+[sign in instead](#connect-your-agent).
 
 ### Client Configuration
 
@@ -299,7 +307,8 @@ rather than Weaverse's hosted sign-in. Claude Code can use the plugin above.
   </Tab>
 
   <Tab title="Codex">
-    Codex CLI uses TOML, not JSON. Add to `~/.codex/config.toml`:
+    Codex can [sign in without a key](#connect-your-agent). To use a key instead,
+    add this to `~/.codex/config.toml`:
 
     ```toml
     [mcp_servers.weaverse]
@@ -417,9 +426,9 @@ connection. Locally, a configured Content API key allows drafts without
 
 ### Review an Assistant's Draft in Studio
 
-Grant **Save page drafts for review** and leave **Edit live content** unchecked
-to let an assistant edit an existing published page without changing your
-storefront. Ask it to read the page with `get_page_draft`, save with
+Grant **Save page drafts for review** and uncheck **Edit live content** to let
+an assistant edit an existing published page without changing your storefront.
+Ask it to read the page with `get_page_draft`, save with
 `save_page_draft`, and share the Studio link returned by the tool.
 
 Open that link in Studio. The publish controls identify the draft as saved by
