@@ -6,8 +6,9 @@ description: "Install Weaverse skills and connect your store in Claude Code, Cod
 # Shopify Hydrogen Skills
 
 Install the Weaverse skills and connect your agent to your store. Claude Code
-can install both through one plugin command. Codex, Cursor and other agents keep
-the skills installer and use a local MCP server with a Content API key.
+can install both through one plugin command. Codex installs the skills, then signs
+in to the hosted MCP server. Cursor and other agents install the skills and use a
+local MCP server with a Content API key.
 
 <Note>
   **Why skills, not docs?** Skills are concise, agent-optimized knowledge that your coding agent loads before working on a task — structured for LLMs, not humans. Pair them with [Weaverse MCP](/developer-tools/weaverse-mcp) for live doc search and the best results.
@@ -27,7 +28,7 @@ the skills installer and use a local MCP server with a Content API key.
     The repository-hosted marketplace installs the `weaverse` plugin at user
     scope: every skill plus the hosted `weaverse` MCP server. Start a new
     Claude Code session, open `/mcp` and authenticate Weaverse. Sign in with your
-    Shopify store and review access; leave optional permissions unchecked for
+    Shopify store and review access; uncheck the optional permissions for
     read-only use. Plugin skills use names such as
     `/weaverse:setup-weaverse-project`.
 
@@ -52,18 +53,17 @@ the skills installer and use a local MCP server with a Content API key.
     npx skills add Weaverse/shopify-hydrogen-skills --skill '*' --agent codex
     ```
 
-    Create a Content API key in
-    [Dashboard → Account → API Keys](https://studio.weaverse.io/dashboard/account).
-    Merge this into `~/.codex/config.toml`, replacing `your-key` with your key:
+    Then add the hosted MCP server from your terminal:
 
-    ```toml
-    [mcp_servers.weaverse]
-    command = "npx"
-    args = ["-y", "@weaverse/mcp"]
-    env = { WEAVERSE_API_KEY = "your-key" }
+    ```bash
+    codex mcp add weaverse --url https://mcp.weaverse.io/mcp
     ```
 
-    See the [Codex MCP guide](https://developers.openai.com/codex/mcp#configure-with-configtoml).
+    Codex opens the sign-in page. If it doesn't, run `codex mcp login weaverse`.
+    Sign in with your Shopify store and review access; uncheck the optional
+    permissions for read-only use. Then start a new Codex session. No Content API
+    key is needed. See the
+    [Codex MCP guide](https://developers.openai.com/codex/mcp#configure-with-the-cli).
   </Tab>
   <Tab title="Cursor">
     Run in your project folder and choose **Project** when asked:
@@ -125,7 +125,8 @@ the skills installer and use a local MCP server with a Content API key.
 
 For local MCP, Node.js and npm are required. Keep your Content API key private
 and out of version control, and restart the agent after saving its configuration.
-Codex, Cursor and other agents use the local server, not the hosted sign-in URL.
+Cursor and other agents use the local server. Claude Code and Codex sign in to the
+hosted server instead.
 
 After connecting, ask the agent to call `list_projects` and check that only your
 store's projects appear. Review or disconnect hosted access in
