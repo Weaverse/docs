@@ -134,7 +134,8 @@ const THEME_DIRECTIVES = {
   defaultSrc: THEME_SOURCES,
   imgSrc: THEME_SOURCES,
   mediaSrc: THEME_SOURCES,
-  frameSrc: THEME_SOURCES,
+  // The last source is Shopify Inbox's chat window.
+  frameSrc: [...THEME_SOURCES, "https://storefront-agent-server.shopify.ai"],
   connectSrc: ["vimeo.com", "*.google-analytics.com"],
   styleSrc: ["https://fonts.googleapis.com"],
   fontSrc: ["data:", "https://fonts.gstatic.com"],
@@ -185,6 +186,7 @@ These are the sources in Pilot's `app/weaverse/csp.ts`:
 | YouTube / Vimeo embeds | `frameSrc`, `imgSrc`, `mediaSrc`, `defaultSrc` | `*.youtube.com`, `*.youtu.be`, `*.vimeo.com` |
 | Vimeo | `connectSrc` | `vimeo.com` |
 | Google Maps | `frameSrc` | `*.google.com` |
+| [Shopify Inbox](/hydrogen-integrations/shopify-inbox) chat window | `frameSrc` | `https://storefront-agent-server.shopify.ai` |
 | Google Tag Manager / Analytics | `scriptSrc`, `connectSrc` | `*.googletagmanager.com`, `*.google-analytics.com` |
 | Google Fonts | `styleSrc` / `fontSrc` | `https://fonts.googleapis.com` / `https://fonts.gstatic.com` |
 | Hydrogen 3D model viewer | `scriptSrc` | `https://unpkg.com` |

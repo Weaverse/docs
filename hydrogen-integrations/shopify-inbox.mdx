@@ -20,11 +20,13 @@ The [Weaverse Pilot theme](https://github.com/Weaverse/pilot) has the chat built
 
 ## Set up Shopify Inbox
 
+The agent only works on stores that use [new customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts). With legacy customer accounts, conversations go to your staff until you upgrade.
+
 1. Install [Shopify Inbox](https://apps.shopify.com/inbox) on your store.
 2. In the **Agent** section of Inbox, turn on the agent.
 3. Decide whether signed-out shoppers can chat with your staff. If they can, turn off [**Require sign-in to chat with staff**](https://help.shopify.com/en/manual/inbox/chat-settings-and-appearance/settings#customer-sign-in) in the chat settings.
 
-Shoppers can chat with the agent without signing in either way. Requiring sign-in for staff chat confirms that a shopper owns the email address they chat from. Stores with legacy customer accounts have a **Require contact information to chat with staff** setting instead.
+Shoppers can chat with the agent without signing in either way. Requiring sign-in for staff chat confirms that a shopper owns the email address they chat from.
 
 ## Turn on the chat in Pilot
 
@@ -52,7 +54,7 @@ The **Contact us** section also has a **Message us button** that opens the chat.
 
 ### Prices in the chat
 
-The agent can show prices in another currency than the page, for example when a shopper in Vietnam browses the US market. Shopify's chat element doesn't send the page's country or currency.
+The agent can show prices in another currency than the page, for example when a shopper in Vietnam browses the US market. We haven't confirmed what decides the currency, so check it on your own store if you sell in several markets.
 
 ## Add the chat to a custom theme
 
@@ -116,25 +118,32 @@ shopify-chat::part(activator) {
 
 ### Update the Content Security Policy
 
-Allow the chat window's origin in `frameSrc`. Add it to your existing policy instead of replacing the policy:
+Add the chat window's origin to the `frameSrc` directive that you pass to Hydrogen's `createContentSecurityPolicy`. Keep the sources that are already there:
 
 ```ts
-const csp = {
-  frameSrc: ["https://storefront-agent-server.shopify.ai"],
-};
+frameSrc: [
+  // ...your existing sources
+  "https://storefront-agent-server.shopify.ai",
+],
 ```
 
-See [Content Security Policy](/features/content-security) for how Hydrogen and Weaverse build the policy.
+See [Content Security Policy](/features/content-security) for where Pilot sets these directives.
 
 ### Support market-prefixed pages
 
-On a page such as `/de-de/products/shirt`, the chat sends its requests to `/__shopify/de-de/agent/...`. Hydrogen forwards them to `/de-de/agent/...` on your store, which answers with a 404 when the store doesn't publish that folder. The chat window then stays empty.
+On a page such as `/de-de/products/shirt`, the chat sends its requests to `/__shopify/de-de/agent/...` and `/__shopify/de-de/cart.json`. Hydrogen forwards them to `/de-de/...` on your store, which answers with a 404 when the store doesn't publish that folder. The chat window then stays empty.
 
-Remove the market from these requests before you pass them to `handleShopifyRoutes`. Pilot does this in [`app/.server/chat-proxy.ts`](https://github.com/Weaverse/pilot/blob/main/app/.server/chat-proxy.ts).
+Remove the market from these requests before you pass them to `handleShopifyRoutes`. Pilot does this in [`app/.server/chat-proxy.ts`](https://github.com/Weaverse/pilot/blob/main/app/.server/chat-proxy.ts). If you copy that file, replace `delocalizePath` with your theme's own function for removing the market from a path.
 
 ### Keep the chat out of the way
 
-The chat can cover cart drawers, dialogs, cookie banners and sticky "Add to cart" bars. Hide the `<shopify-chat>` element while an overlay is open, and show it again when the last overlay closes. Pilot's [`shopify-inbox.tsx`](https://github.com/Weaverse/pilot/blob/main/app/components/shopify-inbox.tsx) has a guard component that you can copy.
+The chat can cover cart drawers, dialogs, cookie banners and sticky "Add to cart" bars. Hide the `<shopify-chat>` element while an overlay is open, and show it again when the last overlay closes. Pilot's [`shopify-inbox.tsx`](https://github.com/Weaverse/pilot/blob/main/app/components/shopify-inbox.tsx) has a `ShopifyInboxOverlayGuard` component for this. It only sets an attribute on `<html>`, so if you copy it, add the CSS that hides the chat too:
+
+```css
+html[data-shopify-inbox-hidden] shopify-chat {
+  display: none !important;
+}
+```
 
 ## Upgrade from the older chat
 
@@ -171,7 +180,8 @@ In a custom theme, remove the script that loads `shopifyChatV1.js` before you ad
 
 ### The agent doesn't answer
 
-In Shopify Inbox, check that the agent is on and which conversations it is assigned to. With **Only when your staff is unavailable**, it doesn't answer during staff hours.
+- Check that your store uses new customer accounts. The agent doesn't work with legacy customer accounts.
+- In Shopify Inbox, check that the agent is on and which conversations it is assigned to. With **Only when your staff is unavailable**, it only answers outside the availability hours you set.
 
 ## Resources
 
