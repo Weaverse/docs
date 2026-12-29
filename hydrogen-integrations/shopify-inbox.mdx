@@ -1,6 +1,6 @@
 ---
 title: Integrate Shopify Inbox with Shopify Hydrogen
-description: Add Shopify Inbox online-store chat to a Shopify Hydrogen storefront with safe client-side loading, CSP configuration, and SPA verification.
+description: Add Shopify Inbox chat and its AI agent to a Shopify Hydrogen storefront with Hydrogen's official chat component, and turn it on in Weaverse Studio.
 published: true
 ---
 
@@ -10,232 +10,172 @@ published: true
   This guide is for Shopify Hydrogen storefronts. Building on Next.js? See the [Next.js overview](/nextjs/overview).
 </Note>
 
-Shopify Inbox gives shoppers a chat launcher connected to the Inbox app in Shopify admin. A Hydrogen storefront can load the same storefront chat runtime without depending on a Liquid theme.
+[Shopify Inbox](https://apps.shopify.com/inbox) adds a chat to your storefront. Shoppers talk to your store's AI agent, which can hand the conversation to your staff. Shopify hosts the agent and the conversations, so your theme needs no API key and no Inbox shop ID.
 
-This guide uses the loader pattern implemented in the [Weaverse Pilot theme](https://github.com/Weaverse/pilot). It is a working reference, not a required component or stable Shopify API contract.
-
-## What you will build
-
-```text
-Hydrogen root layout
-    │
-    │ loads after the browser window is ready
-    ▼
-Shopify storefront chat loader
-    │
-    ├── floating chat launcher
-    └── Shopify-hosted conversation UI
-```
-
-The loader runs entirely in the browser. Your Hydrogen server only exposes the public store domain and Inbox shop ID that the script needs.
-
-## Prerequisites
-
-- Shopify Inbox installed for the store.
-- Online store chat enabled and configured in the Shopify Inbox app.
-- The store's `myshopify.com` domain.
-- The Inbox shop ID from the app's online-store chat configuration.
-- A deployed HTTPS environment for final verification.
-
-Add the public identifiers to local and deployed environment configuration:
-
-```bash
-PUBLIC_STORE_DOMAIN=example.myshopify.com
-PUBLIC_SHOPIFY_INBOX_SHOP_ID=your-inbox-shop-id
-```
-
-These values are sent to Shopify's browser loader and are not private API credentials. Do not expose unrelated Admin API or Customer Account API tokens.
-
-## Create a client-side loader
-
-Shopify's storefront chat loader reads the store and launcher settings from its own script URL. Load it once, after the page reaches the `load` state, to avoid duplicate initialization.
-
-```tsx
-import { useEffect, useMemo } from "react";
-
-type ShopifyInboxProps = {
-  shopDomain: string;
-  shopId: string;
-};
-
-const LOADER_BASE =
-  "https://cdn.shopify.com/shopifycloud/shopify_chat/storefront";
-
-export function ShopifyInbox({
-  shopDomain,
-  shopId,
-}: ShopifyInboxProps) {
-  const src = useMemo(() => {
-    if (!(shopDomain && shopId)) return "";
-
-    const params = new URLSearchParams({
-      v: "1",
-      api_env: "production",
-      shop_id: shopId,
-      shop: shopDomain,
-      c: "#000000",
-      s: "icon",
-      p: "bottom_right",
-      vp: "lowest",
-      t: "chat_with_us",
-      i: "chat_bubble",
-    });
-
-    return `${LOADER_BASE}/shopifyChatV1.js?${params}`;
-  }, [shopDomain, shopId]);
-
-  useEffect(() => {
-    if (!src) return;
-
-    function injectLoader() {
-      if (document.getElementById("shopify-inbox-loader")) return;
-
-      const script = document.createElement("script");
-      script.id = "shopify-inbox-loader";
-      script.async = true;
-      script.src = src;
-      document.head.appendChild(script);
-    }
-
-    if (document.readyState === "complete") {
-      injectLoader();
-      return;
-    }
-
-    window.addEventListener("load", injectLoader, { once: true });
-    return () => window.removeEventListener("load", injectLoader);
-  }, [src]);
-
-  return null;
-}
-```
+The [Weaverse Pilot theme](https://github.com/Weaverse/pilot) has the chat built in, and you turn it on in Weaverse Studio. For another Hydrogen theme, see [Add the chat to a custom theme](#add-the-chat-to-a-custom-theme).
 
 <Note>
-  The abbreviated query parameters are consumed by Shopify's chat loader. Treat them and the generated DOM as implementation details that may change; verify the integration whenever Shopify updates Inbox behavior.
+  This guide describes Pilot versions after v2026.12.29. Earlier versions use an older chat loader. See [Upgrade from the older chat](#upgrade-from-the-older-chat).
 </Note>
 
-## Mount Inbox in the Hydrogen root
+## Set up Shopify Inbox
 
-Render the loader once in the application root so client-side route changes do not create duplicate chat instances.
+1. Install [Shopify Inbox](https://apps.shopify.com/inbox) on your store.
+2. In the **Agent** section of Inbox, turn on the agent.
+3. Decide whether signed-out shoppers can chat with your staff. If they can, turn off [**Require sign-in to chat with staff**](https://help.shopify.com/en/manual/inbox/chat-settings-and-appearance/settings#customer-sign-in) in the chat settings.
+
+Shoppers can chat with the agent without signing in either way. Requiring sign-in for staff chat confirms that a shopper owns the email address they chat from. Stores with legacy customer accounts have a **Require contact information to chat with staff** setting instead.
+
+## Turn on the chat in Pilot
+
+1. In Weaverse Studio, open **Theme settings → Shopify chat (Inbox)**.
+2. Turn on **Enable Shopify chat**. It is off by default.
+3. Publish.
+4. Open your live store, click the chat button and send a message.
+
+<Warning>
+  The chat window doesn't load in Weaverse Studio's preview and says "Chat isn't available right now". Shopify only lets it load on the storefront's own domain, so publish and test it on your live store.
+</Warning>
+
+### Choose the chat button
+
+One chat button shows at a time. Both open the same Shopify chat.
+
+| Button | How to use it | What you can change |
+| --- | --- | --- |
+| Theme button | **Use theme chat button** is on (default) | **Theme button position** and **Theme button label**. It uses the theme's primary button colors. Without a label it shows only an icon |
+| Shopify's button | **Use theme chat button** is off | **Vertical offset** and **Button color** |
+
+Shopify has no supported option for its own button's icon, text or horizontal position, or for the look of the chat window.
+
+The **Contact us** section also has a **Message us button** that opens the chat.
+
+### Prices in the chat
+
+The agent can show prices in another currency than the page, for example when a shopper in Vietnam browses the US market. Shopify's chat element doesn't send the page's country or currency.
+
+## Add the chat to a custom theme
+
+You need `@shopify/hydrogen` 2026.10 or later, with `ShopifyScripts` in your root layout and Hydrogen's request handler (`handleShopifyRoutes`) in your server entry.
+
+<Note>
+  Shopify has no reference page for `<shopify-chat>` yet. The methods and attributes below come from the code Shopify serves, so check them again when the chat changes.
+</Note>
+
+### Render the chat
+
+Add the `inbox` prop to the `ShopifyScripts` you already render, and place one `<shopify-chat>` element in the root layout:
 
 ```tsx
-export default function App() {
-  const data = useLoaderData<typeof loader>();
+// app/root.tsx
+<ShopifyScripts
+  // ...your existing props
+  inbox
+/>
 
+// At the end of <body>
+<shopify-chat suppressHydrationWarning />
+```
+
+Shopify's code can add attributes to the element before React hydrates, so the element needs `suppressHydrationWarning`. Render it once in the root, not in each section.
+
+### Open the chat from your own button
+
+Call the element's `show()` method. Wait for the element to be defined first, so a click before Shopify's code has loaded still opens the chat:
+
+```tsx
+type ShopifyChatElement = HTMLElement & {
+  readonly open: boolean;
+  show: () => void;
+};
+
+async function openShopifyChat() {
+  const chat = document.querySelector<ShopifyChatElement>("shopify-chat");
+  if (!chat) return;
+
+  await customElements.whenDefined("shopify-chat");
+  if (!chat.open) chat.show();
+}
+
+export function MessageUsButton() {
   return (
-    <html lang={data.locale.language.toLowerCase()}>
-      <head>
-        <Meta />
-        <Links />
-      </head>
-      <body>
-        <Outlet />
-        <ScrollRestoration />
-        <Scripts />
-        {data.publicEnv.PUBLIC_SHOPIFY_INBOX_SHOP_ID ? (
-          <ShopifyInbox
-            shopDomain={data.publicEnv.PUBLIC_STORE_DOMAIN}
-            shopId={data.publicEnv.PUBLIC_SHOPIFY_INBOX_SHOP_ID}
-          />
-        ) : null}
-      </body>
-    </html>
+    <button type="button" onClick={openShopifyChat}>
+      Message us
+    </button>
   );
 }
 ```
 
-Return only the public values from the root loader:
+If your button replaces Shopify's, hide Shopify's button with CSS:
 
-```ts
-return data({
-  publicEnv: {
-    PUBLIC_STORE_DOMAIN: context.env.PUBLIC_STORE_DOMAIN,
-    PUBLIC_SHOPIFY_INBOX_SHOP_ID:
-      context.env.PUBLIC_SHOPIFY_INBOX_SHOP_ID,
-  },
-});
+```css
+shopify-chat::part(activator) {
+  display: none;
+}
 ```
 
-## Update the Content Security Policy
+### Update the Content Security Policy
 
-A strict CSP must allow Shopify's loader and chat network requests. Merge these hosts into the existing Hydrogen and Weaverse policy instead of replacing it:
+Allow the chat window's origin in `frameSrc`. Add it to your existing policy instead of replacing the policy:
 
 ```ts
 const csp = {
-  scriptSrc: ["https://cdn.shopify.com"],
-  connectSrc: ["https://*.shopifysvc.com"],
+  frameSrc: ["https://storefront-agent-server.shopify.ai"],
 };
 ```
 
-Shopify can change the hosts used by Inbox. Test with the browser console on the deployed storefront and add only the blocked Shopify hosts the current widget requires. Avoid broad `*` sources.
+See [Content Security Policy](/features/content-security) for how Hydrogen and Weaverse build the policy.
 
-## Handle modals and bottom-sheet overlays
+### Support market-prefixed pages
 
-The fixed Inbox launcher can overlap cart drawers, quick-shop dialogs, account modals, or cookie banners. Prefer layout spacing first. If the launcher must be hidden while an overlay is open, isolate that behavior in one utility and restore it when the overlay closes.
+On a page such as `/de-de/products/shirt`, the chat sends its requests to `/__shopify/de-de/agent/...`. Hydrogen forwards them to `/de-de/agent/...` on your store, which answers with a 404 when the store doesn't publish that folder. The chat window then stays empty.
 
-Do not depend on Shopify's internal iframe IDs, shadow-DOM selectors, or web-component structure unless you accept that the workaround can break after a vendor update. Shopify does not expose a documented storefront API for pre-filling or sending a message from your custom button.
+Remove the market from these requests before you pass them to `handleShopifyRoutes`. Pilot does this in [`app/.server/chat-proxy.ts`](https://github.com/Weaverse/pilot/blob/main/app/.server/chat-proxy.ts).
 
-## Use Inbox with Weaverse
+### Keep the chat out of the way
 
-Keep the global loader in the Hydrogen root. A Weaverse section can expose a merchant-facing “Message us” call to action, but the Inbox runtime itself should not be mounted separately in each section.
+The chat can cover cart drawers, dialogs, cookie banners and sticky "Add to cart" bars. Hide the `<shopify-chat>` element while an overlay is open, and show it again when the last overlay closes. Pilot's [`shopify-inbox.tsx`](https://github.com/Weaverse/pilot/blob/main/app/components/shopify-inbox.tsx) has a guard component that you can copy.
 
-Recommended Studio settings are presentation-only:
+## Upgrade from the older chat
 
-- Button label and style.
-- Section spacing and colors.
-- Whether the call to action is displayed.
+Pilot v2026.12.29 and earlier load Shopify's older chat when `PUBLIC_SHOPIFY_INBOX_SHOP_ID` is set. After you upgrade:
 
-Keep the shop domain and Inbox shop ID in deployment configuration so preview and production environments can use different stores safely.
+- Turn on **Enable Shopify chat** and publish. The chat stays off until you do.
+- Remove `PUBLIC_SHOPIFY_INBOX_SHOP_ID` from your environment variables. The theme no longer reads it.
+- Check the chat button. The **Button style**, **Button icon** and **Button text** settings are gone.
 
-## Test the integration
+In a custom theme, remove the script that loads `shopifyChatV1.js` before you add `<shopify-chat>`, so the page doesn't load two chats.
 
-1. Deploy the storefront to an HTTPS preview or production domain.
-2. Open the site in a private browser session.
-3. Confirm the chat launcher appears once.
-4. Start a conversation and confirm it arrives in Shopify Inbox.
-5. Navigate between at least three Hydrogen routes and revisit the first route.
-6. Open and close cart, quick-shop, account, and consent overlays.
-7. Check the browser console for CSP, duplicate-script, and network errors.
-8. Verify behavior on mobile and desktop.
+## Test the chat
 
-<Warning>
-  Shopify's bot protection can prevent the Inbox widget from loading on `localhost`. A local failure is not conclusive; final verification must use a deployed domain.
-</Warning>
+1. Open your live store in a private browser window.
+2. Check that one chat button shows, and that it opens the chat.
+3. Send a message. Check that the agent answers and that the conversation appears in Shopify Inbox.
+4. Repeat on a market-prefixed page, if your store has them.
+5. Open and close the cart drawer and other overlays.
+6. Repeat on a phone.
 
 ## Troubleshooting
 
-### The launcher does not appear
+### The chat button doesn't show
 
-- Confirm online-store chat is enabled in Shopify Inbox.
-- Confirm both public identifiers are present in the deployed environment.
-- Check for CSP errors involving `cdn.shopify.com` or Shopify service hosts.
-- Verify on a deployed HTTPS URL instead of localhost.
+- In Pilot, check that **Enable Shopify chat** is on and published.
+- In a custom theme, check that the `inbox` prop is set and that the page has a `<shopify-chat>` element.
 
-### The launcher appears twice
+### The chat window is empty or says it isn't available
 
-Mount the loader only in the root and keep a stable script ID. Do not add the same script in both document markup and a React effect.
+- In Weaverse Studio's preview this is expected. Test on the live store.
+- Check the browser console for Content Security Policy errors.
+- On market-prefixed pages, check that requests to `/__shopify/.../agent/` don't answer with a 404.
+- On a password-protected store the chat window stays empty.
 
-### The launcher disappears after initial load
+### The agent doesn't answer
 
-Injecting the loader too early can conflict with its window-load behavior. Wait until `document.readyState === "complete"` or attach a one-time `load` listener, as shown above.
+In Shopify Inbox, check that the agent is on and which conversations it is assigned to. With **Only when your staff is unavailable**, it doesn't answer during staff hours.
 
-### Chat overlaps another fixed element
-
-Adjust the launcher position in the loader parameters or reserve safe space in the page layout. Use DOM-level hiding only as a documented, tested fallback.
-
-## Production checklist
-
-- Inbox is enabled for the correct Shopify store.
-- Only public Inbox identifiers reach the browser.
-- The loader is mounted once in the root.
-- CSP allows the minimum required Shopify hosts.
-- Overlay and mobile behavior are verified.
-- Route changes do not duplicate or remove the widget.
-- A real message reaches the Inbox team.
-
-## Official resources
+## Resources
 
 - [Shopify Inbox](https://help.shopify.com/en/manual/inbox)
-- [Set up online store chat](https://help.shopify.com/en/manual/inbox/online-store-chat)
-- [Pilot Shopify Inbox component](https://github.com/Weaverse/pilot/blob/main/app/components/shopify-inbox.tsx)
-- [Hydrogen Content Security Policy](/features/content-security)
+- [Assign the Inbox agent to conversations](https://help.shopify.com/en/manual/inbox/assigning-your-ai-staff-member)
+- [Pilot's chat guide for developers](https://github.com/Weaverse/pilot/blob/main/.weaverse/docs/shopify-inbox.md)
+- [Content Security Policy](/features/content-security)
