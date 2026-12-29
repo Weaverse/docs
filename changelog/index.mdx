@@ -16,6 +16,39 @@ Stay up-to-date with the latest features, improvements, and bug fixes across the
   - **Connect Shopify Shell to Weaverse**: In Shell, open **Settings → Connections → Add custom MCP server**, paste `https://mcp.weaverse.io/mcp` and sign in with your store. Shell can then list your Weaverse projects and read their pages.
 </Update>
 
+<Update label="Pilot v2026.12.29" description="December 29, 2026" tags={["Theme", "Pilot"]}>
+  ### Weaverse Pilot Theme
+
+  #### New Features
+
+  - **Shopify app proxy pages**: Pilot can serve pages of installed Shopify apps, such as `/apps/*`, on your storefront. This is off by default. List the prefixes your apps use in `app/utils/app-proxy-config.ts` to turn it on.
+  - **Collection update event**: collection pages and `/products` send Shopify's `shopify:collection:update` event on every filter and sort change.
+
+  #### Improvements
+
+  - **One Back after filtering**: after several filter and sort changes, the browser's Back button returns to the unfiltered listing and keeps the products already loaded by scrolling.
+  - **Discount links**: opening `/discount/{code}` adds the code to the codes already in the cart instead of replacing them, and the redirect stays in the link's market.
+
+  #### Fixes
+
+  - **Collection sorting and filtering**: sorting an unfiltered page, or applying the first filter, works again on collection pages and `/products`. This was broken since v2026.12.8.
+  - **Product cards on phones**: product cards and the cart page no longer extend past the edge of a phone's screen.
+
+  #### Upgrade
+
+  Breaking for themes built on Pilot:
+
+  - Add `**/.server/**/*` to `include` in `tsconfig.json` when you upgrade to Vite+ 1.11.1, or `npm run build` fails.
+  - `CollectionBrowseProvider` requires `id` and `productsCount`, and `CollectionView` no longer accepts `productsCount`.
+  - Hydrogen 2026.10.5 answers `/discount/{code}` itself, so a customized `app/routes/others/discount-code.tsx` no longer runs.
+
+  Themes based on v2026.12.8 or v2026.12.23 need the sorting fix from `app/components/product-grid/collection-browse.tsx`.
+
+  Page view counts can drop: Shopify's `shopify:page:view` event no longer fires when only the variant, filter, sort or page changes.
+
+  [GitHub release](https://github.com/Weaverse/pilot/releases/tag/v2026.12.29)
+</Update>
+
 <Update label="SDK v6.11.0" description="December 23, 2026" tags={["SDK", "Hydrogen", "Next.js"]}>
   ### Weaverse SDKs
 
