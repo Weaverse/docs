@@ -738,7 +738,7 @@ export let loader = async ({
   try {
     // Fetch current exchange rates
     const exchangeRates = await fetchWithCache<ExchangeRateResponse>(
-      `https://api.exchangerate.host/latest?base=${baseCurrency}&symbols=${targetCurrencies.join(',')}`,
+      `https://allratestoday.com/api/compat/exchangerate-host/latest?base=${baseCurrency}&symbols=${targetCurrencies.join(',')}`,
       {
         // Exchange rates change throughout the day, but we don't need to fetch every request
         strategy: Cache({
@@ -756,7 +756,7 @@ export let loader = async ({
       const formattedDate = lastMonth.toISOString().split('T')[0]
       
       historicalData = await fetchWithCache(
-        `https://api.exchangerate.host/timeseries?start_date=${formattedDate}&end_date=${new Date().toISOString().split('T')[0]}&base=${baseCurrency}&symbols=${targetCurrencies.join(',')}`,
+        `https://allratestoday.com/api/compat/exchangerate-host/timeseries?start_date=${formattedDate}&end_date=${new Date().toISOString().split('T')[0]}&base=${baseCurrency}&symbols=${targetCurrencies.join(',')}`,
         {
           // Historical data can be cached longer
           strategy: Cache.long()
