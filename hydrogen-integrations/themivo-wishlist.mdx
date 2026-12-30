@@ -1,14 +1,17 @@
 ---
-title: Set Up Themivo Wishlist & Alerts in Aspen
-description: Connect Themivo to Aspen, customize the wishlist in Studio, and route alert emails to your Hydrogen storefront.
+title: Integrate Themivo Wishlist with Shopify Hydrogen
+description: Connect Themivo to Aspen or build a server-side wishlist integration for your own Shopify Hydrogen storefront.
 published: true
 ---
 
-This guide covers the Themivo integration that ships with **Aspen** on
-Hydrogen 2026.10 and Weaverse 6. Aspen's existing wishlist buttons use Themivo
-through a server-side integration. To add it to another theme, follow the
-[Aspen cookbook](https://github.com/Weaverse/aspen/blob/main/guides/themivo-wishlist-cookbook-recipe.md#recipes).
-For source reference, see the [Aspen implementation](https://github.com/Weaverse/aspen/tree/9bbdc25a7f0bf1333c5b2f3024ec7730dbee4526).
+Aspen ships with a Themivo Wishlist integration on Hydrogen 2026.10 and
+Weaverse 6. If you use Aspen, start with [Connect Themivo](#connect-themivo).
+If you maintain another Hydrogen theme, start with
+[Integrate a custom Hydrogen storefront](#integrate-a-custom-hydrogen-storefront).
+
+Both paths keep the Themivo API key on the server and use the storefront's
+own wishlist UI. Aspen is a working reference. Adapt the pattern to your
+project's routes, sessions, and components.
 
 ## Connect Themivo
 
@@ -61,6 +64,153 @@ For source reference, see the [Aspen implementation](https://github.com/Weaverse
   </Step>
 </Steps>
 
+## Integrate a custom Hydrogen storefront
+
+### Prerequisites
+
+- Install [Themivo Wishlist & Alerts](https://apps.shopify.com/themivo-wishlist-alerts)
+  on the Shopify store connected to your Hydrogen storefront. Confirm API
+  access for your store with Themivo.
+- Create a key in **Developers → API keys**. The REST API requires **Read** for
+  wishlist reads and **Write** for changes. Use both scopes for a storefront
+  that reads and updates wishlists.
+- Configure Shopify Storefront API access for product and variant data. Set up
+  Shopify Customer Accounts if you support signed-in wishlists.
+- Set `WISHLIST_API_KEY` in your untracked local environment file and in each
+  target deployment environment. Restart the local server or redeploy so the
+  runtime can read the secret.
+
+<Warning>
+  The API key can access wishlists across the store. Keep it in server
+  environment variables. Leave it out of the browser bundle, loader responses,
+  public environment variables, and Weaverse Studio settings.
+</Warning>
+
+### Put Themivo requests behind Hydrogen routes
+
+```text
+Wishlist UI and shared provider
+  → Hydrogen loader or action
+  → Server resolves shopper identity and checks the input
+  → Themivo REST API
+  → Hydrogen returns the data the storefront needs
+```
+
+Use the loader for reads and the action for mutations. Resolve the shopper on
+the server for each request and apply these checks before calling Themivo to
+write wishlist data:
+
+1. **Require a same-origin `POST`.** Compare the request's `Origin` header
+   with `new URL(request.url).origin`. Reject the request if the method is
+   different or the header is missing or mismatched.
+2. **Verify that the variant belongs to the product.** Validate the action
+   and the Shopify product and variant IDs. If the action uses a variant ID,
+   including one resolved on the server, look up the variant through the
+   Shopify Storefront API. Reject the write if the variant is missing or its
+   product ID differs from the product ID in the action.
+
+For writes that reference a list, use Themivo's shopper-scoped endpoints so it
+can enforce ownership or collaborator permissions.
+
+The following server-only helper shows a list read. Pass an identity you have
+already resolved from the session. A Shopify customer GID must be validated
+and converted to its numeric ID before you call this helper.
+
+```ts
+// app/lib/themivo-wishlist.server.ts
+type Shopper = { kind: "customers" | "guests"; id: string };
+
+export async function readWishlistLists(
+  env: { WISHLIST_API_KEY?: string },
+  shopper: Shopper,
+): Promise<unknown> {
+  const key = env.WISHLIST_API_KEY?.trim();
+  if (!key) throw new Error("Themivo Wishlist is not configured");
+
+  const path = `/${shopper.kind}/${encodeURIComponent(shopper.id)}/lists`;
+  const response = await fetch(
+    `https://wishlist-edge.themivo.com/api/v1${path}`,
+    {
+      headers: { Authorization: `Bearer ${key}` },
+      redirect: "error",
+      signal: AbortSignal.timeout(5_000),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Themivo wishlist request failed (${response.status})`);
+  }
+
+  return response.json();
+}
+```
+
+Validate and map the vendor response before returning it from your loader.
+Set `Cache-Control: private, no-store` on responses containing private
+wishlist data, including any document response that embeds it. In a
+production adapter, handle vendor error codes and rate limiting explicitly.
+Respect `Retry-After` when it is returned.
+
+### Resolve shopper identity from the session
+
+- Derive the ID of a **signed-in shopper** from the verified Shopify Customer
+  Account session.
+- When guest wishlists are enabled, give a **guest shopper** a random UUID and
+  persist it in a signed, HTTP-only session. Commit that session on the response.
+- If you implement **guest merge**, clear the guest ID only after Themivo
+  confirms the merge. Keep it available for retry if the merge fails.
+
+Keep shopper IDs from request fields out of the identity decision. If you add
+share or invite routes, protect their tokens from referrers and analytics
+payloads, and keep token pages out of search indexes.
+
+### Connect the existing wishlist provider and UI
+
+Load the initial wishlist through your server and pass it to one shared
+provider. Connect existing wishlist buttons to that provider so they stay in
+sync without a separate private wishlist request per card. Batch Shopify
+Storefront API reads for the saved product and variant IDs. If a saved variant
+is missing, show it as unavailable and keep any add-to-cart action tied to
+the saved variant through your existing Shopify cart.
+
+Treat public Appearance settings as a separate data source. If you use those
+settings, register the exact storefront origins where the configuration is
+used. Keep the REST key out of public configuration. This server-side pattern
+works without loading the Themivo storefront script.
+
+For Aspen-specific routes, file maps, and porting or removal steps, see the
+[Aspen cookbook](https://github.com/Weaverse/aspen/blob/main/guides/themivo-wishlist-cookbook-recipe.md).
+Compare your target checkout with the
+[Aspen implementation](https://github.com/Weaverse/aspen/pull/12) before
+copying code.
+
+### Verify the installation
+
+Use disposable products and test accounts. Check the following locally and
+repeat the checks that depend on a deployed HTTPS storefront in that
+environment.
+
+- Save and remove an item and confirm that wishlist controls stay in sync.
+  Where you save by variant, verify that the correct variant is saved and
+  passed to Shopify cart.
+- Send a write request with a method other than `POST` or with a missing or
+  mismatched origin. Then try a same-origin `POST` with a variant from a
+  different product. Confirm that all of these requests leave the wishlist
+  unchanged.
+- Check guest persistence and signed-in access. Where you implement a guest
+  merge, verify that it completes once and that one shopper cannot read or
+  change another shopper's data.
+- Disable a feature or remove a required scope and verify that the storefront
+  reports the failure. Check missing configuration, rate limiting, and a
+  vendor outage. A failed Themivo write must not silently write to a different
+  provider.
+- Inspect rendered HTML, browser requests, and loader responses for leaked
+  credentials or public caching of private wishlist data. Where you support
+  authenticated or shared flows, verify them with separate browser sessions.
+- On the deployed storefront, verify Customer Account login and any supported
+  cross-device flows with real test accounts. Mocked tests can check the
+  adapter contract. Live tests confirm the deployed behavior.
+
 ## Choose Wishlist Appearance
 
 In Studio, open **Theme settings → Product cards → Wishlist appearance**.
@@ -104,6 +254,13 @@ Themivo saves stay in Themivo. Aspen's native wishlist does not import them
 or serve the `/wishlist` page. Remove merchant navigation links to that page
 if you disable the integration.
 
+Disabling the provider leaves its code installed. To remove it from a custom
+theme, detach the server adapter and its route and UI consumers, then remove
+unused deployment secrets. Follow the
+[cookbook's removal checklist](https://github.com/Weaverse/aspen/blob/main/guides/themivo-wishlist-cookbook-recipe.md#remove-the-integration-code)
+for Aspen-specific cleanup. Plan any authorized data export or conversion
+separately and verify Themivo's retention terms before uninstalling the app.
+
 ## Troubleshooting
 
 - **Appearance settings are stale.** Confirm you saved changes in the right
@@ -113,6 +270,12 @@ if you disable the integration.
   environment has `WISHLIST_API_KEY` and that you redeployed it.
 - **Wishlist actions are denied.** Check the API key's Read and Write scopes
   and whether the action requires a signed-in customer.
+- **The API returns `401` or `403`.** Check that the deployed key is valid for
+  the connected store, has the required scope, and that the shopper can access
+  the list.
+- **The API returns `429` or is unavailable.** Respect the retry delay if the
+  vendor provides one. Show an error without marking the action as saved or
+  switching providers.
 - **An alert opens a different storefront.** Check the Shopify primary domain
   and follow the product link through the redirect.
 
